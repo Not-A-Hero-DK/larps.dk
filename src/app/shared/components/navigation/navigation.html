@@ -8,7 +8,7 @@
       <a routerLink="/contact" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeMobileMenu()">{{ 'site.contactLabel' | tr }}</a>
     </nav>
     <div class="nav-tools">
-      <button type="button" class="nav-control" (click)="toggleLocale()" [attr.aria-label]="isDanish() ? 'Switch to English' : 'Skift til dansk'">
+      <button type="button" class="nav-control" (click)="toggleLocale()" [attr.aria-label]="isDanish() ? 'DA / EN: Switch to English' : 'DA / EN: Skift til dansk'">
         <span [class.selected]="isDanish()">DA</span><span aria-hidden="true"> / </span><span [class.selected]="!isDanish()">EN</span>
       </button>
       <button type="button" class="nav-control theme-control" (click)="toggleTheme()" [attr.aria-label]="'site.theme' | tr" [attr.aria-pressed]="isDark()">
