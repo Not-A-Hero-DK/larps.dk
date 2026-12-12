@@ -12,14 +12,6 @@ export class LocaleService {
   private readonly translations = signal<Record<'en' | 'da', Translations>>({ en: {}, da: {} });
 
   public isDanish = signal<boolean>(true);
-  public navItems = [
-    { href: '/', label: 'nav.home' },
-    { href: '/current-projects', label: 'nav.current' },
-    { href: '/previous-projects', label: 'nav.previous' },
-    { href: '/about', label: 'nav.about' },
-    { href: '/contact', label: 'nav.contact' },
-  ];
-
   constructor() {
     this.initializeLocale();
 

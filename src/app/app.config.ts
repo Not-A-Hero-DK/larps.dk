@@ -6,9 +6,9 @@ import {
   provideBrowserGlobalErrorListeners,
   provideZonelessChangeDetection,
 } from '@angular/core';
-import { provideRouter, Routes } from '@angular/router';
+import { provideRouter, Routes, withInMemoryScrolling } from '@angular/router';
 import { TranslatePipe } from '@shared/pipes';
-import { AppService, LocaleService } from '@shared/services';
+import { LocaleService } from '@shared/services';
 import {
   AboutComponent,
   ContactComponent,
@@ -27,8 +27,7 @@ export const routes: Routes = [
   { path: '**', component: NotFoundComponent },
 ];
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-function initializeApp(localeService: LocaleService, _appService: AppService): Promise<void> {
+function initializeApp(localeService: LocaleService): Promise<void> {
   return localeService.loadTranslations();
 }
 
@@ -36,9 +35,9 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideZonelessChangeDetection(),
-    provideRouter(routes),
+    provideRouter(routes, withInMemoryScrolling({ anchorScrolling: 'enabled', scrollPositionRestoration: 'enabled' })),
     provideHttpClient(),
-    provideAppInitializer(() => initializeApp(inject(LocaleService), inject(AppService))),
+    provideAppInitializer(() => initializeApp(inject(LocaleService))),
     TranslatePipe,
   ],
 };

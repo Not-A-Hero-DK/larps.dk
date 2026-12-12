@@ -4,6 +4,7 @@
   "compileOnSave": false,
   "compilerOptions": {
     "baseUrl": "./src",
+    "types": ["vitest/globals"],
     "paths": {
       "@shared/*": ["app/shared/*"],
       "@services/*": ["app/shared/services/*"],

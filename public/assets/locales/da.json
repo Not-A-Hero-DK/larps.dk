@@ -1,207 +1,48 @@
 {
-  "default": {
-    "cancel": "Afbryd",
-    "submit": "Send",
-    "language": "Dansk",
-    "switch_language": "Skift til Engelsk",
-    "dark_mode": "Mørk tilstand",
-    "light_mode": "Lys tilstand"
-  },
   "nav": {
-    "home": "Hjem",
-    "current": "Nuværende projekter",
-    "previous": "Tidligere projekter",
-    "about": "Om os",
-    "contact": "Kontakt",
-    "getHosted": "Få hosting",
-    "skip_to_content": "Spring til hovedindhold",
-    "main_navigation": "Hovednavigation",
-    "mobile_navigation": "Mobilnavigation",
-    "open_menu": "Åbn navigationsmenu",
-    "close_menu": "Luk navigationsmenu"
+    "home": "Hjem"
   },
-  "home": {
-    "title": "Vogter af LARP-riger",
-    "subtitle": "Gratis hosting til LARP-fællesskaber verden over. Del dine eventyr, forbind med spillere og bring dine historier til live.",
-    "request_hosting": "Anmod om hosting",
-    "view_projects": "Se projekter",
-    "features": {
-      "title": "Hvorfor vælge Heimdal Portal?",
-      "subtitle": "Alt hvad du behøver for at bringe dit LARP-fællesskab online, helt gratis.",
-      "hosting": {
-        "title": "Gratis hosting",
-        "description": "Komplet hosting-løsning uden omkostninger for LARP-organisatorer. Fokuser på dine historier, ikke server-omkostninger."
-      },
-      "setup": {
-        "title": "Hurtig opsætning",
-        "description": "Få din LARP-hjemmeside online på få minutter med vores strømlinede proces og smukke skabeloner."
-      },
-      "subdomain": {
-        "title": "Subdomæne-magi",
-        "description": "Dit unikke subdomæne på larps.dk – professionelt, mindeværdigt og perfekt tilpasset din LARP."
-      },
-      "community": {
-        "title": "Fællesskabsdrevet",
-        "description": "Bygget af LARPere, til LARPere. Vi forstår LARP-fællesskabets unikke behov."
-      }
-    },
-    "stats": {
-      "title": "Voksende fællesskab",
-      "subtitle": "Bliv en del af et blomstrende økosystem af LARP-organisatorer og spillere fra hele verden.",
-      "projects": "Projekter hostet",
-      "participants": "Aktive deltagere",
-      "uptime": "Service oppetid"
-    },
-    "cta": {
-      "title": "Klar til at tilslutte dig riget?",
-      "description": "Uanset om du organiserer din første LARP eller er en erfaren historiefortæller, er vi her for at hjælpe din digitale tilstedeværelse med at blive lige så legendarisk som dine eventyr.",
-      "get_started": "Kom i gang i dag",
-      "learn_more": "Læs mere",
-      "contact": "Kontakt os på hosting@larps.dk for at komme i gang"
-    }
-  },
-  "projects": {
-    "host_cta": {
-      "title": "Vil du have en LARP-hjemmeside?",
-      "subtitle": "Bliv en del af de legendariske arrangører. Få din LARP-hjemmeside hostet gratis på vores platform."
-    },
-    "learn_more": "Læs mere",
-    "current": {
-      "title": "Nuværende projekter",
-      "subtitle": "Kommende LARP-eventyr der i øjeblikket hostes på Heimdal Portal. Deltag i disse legendariske oplevelser eller bliv inspireret til din egen saga."
-    },
-    "previous": {
-      "title": "Tidligere projekter",
-      "subtitle": "Legendariske eventyr der allerede er afsluttet. Disse sagaer lever videre i deres deltageres minder og inspirerer fremtidige fortællinger."
-    },
-    "upcoming": "Kommende",
-    "completed": "Afsluttet",
-    "participants": "deltagere",
-    "organized_by": "Organiseret af:",
-    "visit_project_site": "Besøg projektside",
-    "archive": {
-      "title": "Arkiv af legender",
-      "subtitle": "Hver afsluttet LARP tilføjer til det rige væv af nordisk historiefortælling. Disse eventyr har formet vores fællesskab og fortsætter med at inspirere nye fortællinger."
-    },
-    "total_adventures": "Samlede eventyr hostet",
-    "total_participants": "Samlede deltagere"
-  },
-  "about": {
-    "title": "Om Heimdal Portal",
-    "subtitle": "Vogter af den digitale bro mellem LARP-organisatorer og deres fællesskaber",
-    "mission": {
-      "title": "Vores mission",
-      "description": "Ligesom Heimdal vogter regnbuens bro Bifröst i nordisk mytologi, tjener vi som vogtere af det digitale rige for LARP-fællesskaber verden over. Vores mission er enkel: fjerne barriererne der forhindrer fantastiske historier i at nå deres publikum.",
-      "challenges": "Alt for mange brillante LARP-organisatorer tøver med at dele deres kreationer online på grund af teknisk kompleksitet eller hosting-omkostninger. Vi bygger bro over det hul ved at tilbyde gratis, professionel webhosting, så du kan fokusere på det du gør bedst: skabe uforglemmelige oplevelser.",
-      "vision": "Hver LARP fortjener et digitalt hjem hvor deltagere kan samles, forberede sig og mindes. Vi gør det muligt, ét subdomæne ad gangen."
-    },
-    "offer": {
-      "title": "Hvad vi tilbyder",
-      "hosting": "Gratis hosting uden skjulte omkostninger",
-      "subdomains": "Professionelle subdomæner på larps.dk",
-      "templates": "Smukke hjemmeside-skabeloner",
-      "support": "Teknisk support fra andre LARPere",
-      "security": "SSL-certifikater og sikkerhed",
-      "community": "Fællesskabs-showcase og netværk"
-    },
-    "who": {
-      "title": "Hvem vi er",
-      "description": "Vi er et passioneret kollektiv af LARP-entusiaster, webudviklere og historiefortællere, der forstår LARP-fællesskabets unikke behov. Efter selv at have organiseret, deltaget i og støttet utallige LARPs, kender vi udfordringerne du står overfor. Fra at håndtere spillerkommunikation til at vise dit kreative syn, har vi været der. Vores tekniske ekspertise kombineret med vores forståelse af LARP-fællesskabets unikke behov gør det muligt for os at tilbyde denne gratis hosting-service."
-    },
-    "creator": {
-      "title": "Mød skaberen",
-      "description": "Heimdal Portal er skabt og vedligeholdt af Mads Heimdal Thy, en passioneret softwareingeniør med omfattende erfaring i at bygge apps, hjemmesider og systemer. Med en dyb kærlighed til både teknologi og historiefortælling kombinerer Mads teknisk ekspertise med en forståelse af LARP-fællesskabets unikke behov for at tilbyde denne gratis hosting-service.",
-      "background": "Som både softwareingeniør og historiefortællingsentusiast forstår Mads udfordringerne som LARP-organisatorer står overfor i den digitale tidsalder. Hans vision for Heimdal Portal stammer fra et ønske om at demokratisere adgangen til professionel webhosting og sikre, at ethvert LARP-fællesskab kan have en digital tilstedeværelse, der er værdig deres kreative bestræbelser.",
-      "mission": "Gennem Heimdal Portal sigter Mads mod at styrke det globale LARP-fællesskab ved at tilbyde det tekniske fundament, der gør det muligt for organisatorer at fokusere på det de gør bedst: skabe immersive, transformative oplevelser for spillere verden over."
-    },
-    "cta": {
-      "title": "Klar til at tilslutte dig riget?",
-      "description": "Uanset om du organiserer din første LARP eller er en erfaren historiefortæller, er vi her for at hjælpe din digitale tilstedeværelse med at blive lige så legendarisk som dine eventyr.",
-      "get_in_touch": "📧 Kom i kontakt",
-      "view_examples": "🏆 Se eksempler",
-      "contact": "Kontakt os: hosting@larps.dk",
-      "join": "Tilslut dig vores fællesskab og hjælp os med at vogte det digitale rige sammen."
-    }
-  },
-  "contact": {
-    "title": "Kontakt os",
-    "subtitle": "Klar til at bringe din LARP til det digitale rige? Kom i kontakt med os.",
-    "send_message": "Send besked",
-    "send_message_description": "Fortæl os om din LARP, og vi hjælper dig med at komme i gang med gratis hosting.",
-    "direct_contact": "Direkte kontakt",
-    "tel": {
-      "label": "Telefon",
-      "number": "+45 30 23 81 12"
-    },
-    "email": {
-      "label": "Email",
-      "address": "hosting@larps.dk"
-    },
-    "response_time": {
-      "label": "Svartid",
-      "value": "Normalt inden for 24-48 timer"
-    },
-    "what_we_need": "Hvad vi har brug for",
-    "need": {
-      "larp_name": "Dit LARP-navn og grundlæggende information",
-      "subdomain": "Foretrukket subdomæne (ditnavn.larps.dk)",
-      "participants": "Forventet antal deltagere",
-      "requirements": "Eventuelle særlige hosting-krav",
-      "content": "Indhold du gerne vil inkludere"
-    },
-    "form": {
-      "name": {
-        "label": "Dit navn",
-        "placeholder": "Indtast dit fulde navn"
-      },
-      "email": {
-        "label": "Din email",
-        "placeholder": "Indtast din email-adresse"
-      },
-      "larp_name": {
-        "label": "LARP-navn",
-        "placeholder": "Indtast dit LARP-navn"
-      },
-      "message": {
-        "label": "Fortæl os om din LARP",
-        "placeholder": "Fortæl os om din LARP, hvornår den foregår, forventet antal deltagere og eventuelle særlige krav..."
-      },
-      "submit": "Send besked",
-      "sending": "Sender...",
-      "success": "Tak! Din besked er sendt med succes. Vi vender tilbage til dig inden for 24-48 timer.",
-      "error": "Noget gik galt. Prøv venligst igen eller kontakt os direkte på hosting@larps.dk",
-      "validation": {
-        "name_required": "Navn er påkrævet",
-        "email_required": "Email er påkrævet",
-        "email_invalid": "Indtast venligst en gyldig email-adresse",
-        "larp_name_required": "LARP-navn er påkrævet",
-        "message_required": "Fortæl os venligst om din LARP",
-        "message_min_length": "Giv venligst flere detaljer (mindst 20 tegn)"
-      }
-    }
-  },
-  "notfound": {
-    "title": "Forsvundet i de ni verdener",
-    "description": "Det ser ud til, at du er vandret væk fra stien til Valhalla. Selv Heimdals skarpe syn kan ikke lokalisere denne side i vores digitale rige.",
-    "return_home": "Vend tilbage til Midgård",
-    "explore_projects": "Udforsk projekter"
-  },
-  "footer": {
-    "brand": {
-      "title": "Heimdal Portal",
-      "description": "Styrker LARP-fællesskabet med gratis, professionelle hosting-løsninger.",
-      "mission": "Bygger broer mellem organisatorer og spillere på tværs af de nordiske riger."
-    },
-    "stats": {
-      "projects": "100+ projekter",
-      "uptime": "99.9% oppetid"
-    },
-    "quick_links": "Hurtige links",
-    "contact": "Kontakt",
-    "email": "hosting@larps.dk",
-    "phone": "+45 30 23 81 12",
-    "get_started": "Kom i gang",
-    "copyright": "© 2025 Heimdal Portal. Alle rettigheder forbeholdt.",
-    "company_link": "Not A Hero ApS"
+  "site": {
+    "heroLabel": "Gratis hosting til rollespil",
+    "heroTitle": "Et sted til dit næste larp.",
+    "heroIntro": "Vi tilbyder gratis webhosting til arrangører af live-rollespil og andre rollespilsprojekter i Norden og resten af rollespilsmiljøet.",
+    "ask": "Spørg om hosting",
+    "seeFrejdig": "Se Altid Frejdig",
+    "projectsLabel": "Projekter",
+    "featured": "Fremhævet projekt",
+    "frejdig": "Altid Frejdig er et live-rollespil med sin egen hjemmeside hos LARPs.dk.",
+    "visit": "Besøg projektet",
+    "hostingLabel": "Om hosting",
+    "how": "Sådan kommer I online",
+    "step1": "Skriv til os",
+    "step1Text": "Fortæl kort om jeres projekt, og hvad I gerne vil have på nettet.",
+    "step2": "Aftal, hvad I har brug for",
+    "step2Text": "Vi finder ud af, hvad LARPs.dk kan hjælpe jer med.",
+    "step3": "Kom online",
+    "step3Text": "Hvis det passer til jeres projekt, hjælper vi jer med at få siden online.",
+    "contactLabel": "Kontakt",
+    "ready": "Har I et projekt på vej?",
+    "contactTitle": "Fortæl om jeres projekt",
+    "contactIntro": "Skriv kort, hvad I arrangerer, og hvad I har brug for hjælp til.",
+    "contactEmail": "Skriv til os",
+    "openEmail": "Åbn mailprogram",
+    "copy": "Kopiér adresse",
+    "mailHelp": "Linket åbner dit eget mailprogram. Du sender selv beskeden derfra.",
+    "copied": "Mailadressen er kopieret.",
+    "copyUnavailable": "Kunne ikke kopiere automatisk. Markér og kopiér mailadressen ovenfor.",
+    "theme": "Mørkt tema",
+    "menu": "Menu",
+    "nav": "Hovedmenu",
+    "skip": "Gå til indhold",
+    "footer": "Gratis webhosting til rollespil.",
+    "archive": "Tidligere projekter",
+    "archiveIntro": "Vi har endnu ikke offentliggjort et projektarkiv.",
+    "notFound": "Siden blev ikke fundet",
+    "projectLead": "Et levende eksempel fra fællesskabet",
+    "contactTips": "Hvad kan I skrive i mailen?",
+    "contactTipName": "Navnet på jeres larp- eller rollespilsprojekt",
+    "contactTipUse": "Hvad hjemmesiden skal bruges til",
+    "contactTipDomain": "Om I allerede har et domæne",
+    "directEmail": "Direkte e-mail"
   }
 }

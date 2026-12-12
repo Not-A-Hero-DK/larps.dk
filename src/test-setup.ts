@@ -25,17 +25,6 @@ Object.defineProperty(window, 'matchMedia', {
   })),
 });
 
-// Mock localStorage
-Object.defineProperty(window, 'localStorage', {
-  writable: true,
-  value: {
-    getItem: vi.fn(),
-    setItem: vi.fn(),
-    removeItem: vi.fn(),
-    clear: vi.fn(),
-  },
-});
-
 // Mock scrollTo
 Object.defineProperty(window, 'scrollTo', {
   writable: true,
