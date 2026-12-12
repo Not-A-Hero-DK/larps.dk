@@ -31,8 +31,8 @@ export class LocaleService {
   public async loadTranslations() {
     try {
       const [enTranslations, daTranslations] = await Promise.all([
-        firstValueFrom(this.http.get<Translations>('/assets/locales/en.json')),
-        firstValueFrom(this.http.get<Translations>('/assets/locales/da.json')),
+        firstValueFrom(this.http.get<Translations>('/assets/locales/en.json?v=2')),
+        firstValueFrom(this.http.get<Translations>('/assets/locales/da.json?v=2')),
       ]);
 
       this.translations.set({ en: enTranslations, da: daTranslations });
