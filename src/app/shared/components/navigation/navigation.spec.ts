@@ -7,8 +7,6 @@ import { provideHttpClientTesting } from '@angular/common/http/testing';
 
 describe('Navigation', () => {
   let component: Navigation;
-  let localeService: LocaleService;
-  let themeService: ThemeService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -20,9 +18,7 @@ describe('Navigation', () => {
       ]
     });
 
-    localeService = TestBed.inject(LocaleService);
-    themeService = TestBed.inject(ThemeService);
-    component = new Navigation();
+    component = TestBed.runInInjectionContext(() => new Navigation());
   });
 
   it('should create', () => {
@@ -56,6 +52,5 @@ describe('Navigation', () => {
     expect(component.isDark).toBeDefined();
     expect(component.toggleLocale).toBeDefined();
     expect(component.toggleTheme).toBeDefined();
-    expect(component.navItems).toBeDefined();
   });
 });

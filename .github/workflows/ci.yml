@@ -82,13 +82,12 @@ jobs:
           name: codecov-umbrella
           fail_ci_if_error: false
 
-      - name: Comment coverage on PR
-        if: github.event_name == 'pull_request'
-        uses: romeovs/lcov-reporter-action@v0.3.1
+      - name: Save coverage report
+        uses: actions/upload-artifact@v4
         with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          lcov-file: ./coverage/lcov.info
-          delete-old-comments: true
+          name: test-coverage
+          path: coverage/
+          retention-days: 7
 
   # Deploy Job (depends on successful build, lint, and test)
   deploy:

@@ -9,7 +9,7 @@ import { Footer, Navigation } from '@shared/components';
   styleUrls: ['./app.scss'],
   template: `
     <larp-navigation />
-    <main id="main-content" role="main">
+    <main id="main-content" tabindex="-1">
       <router-outlet />
     </main>
     <larp-footer />

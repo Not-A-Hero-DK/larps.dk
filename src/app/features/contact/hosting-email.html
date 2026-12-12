@@ -1,0 +1,13 @@
+<a class="address" [href]="'mailto:' + email">{{ email }}</a>
+<div class="actions">
+  <a class="btn btn-primary" [href]="'mailto:' + email">{{ 'site.openEmail' | tr }}</a>
+  <button class="btn btn-outline" type="button" (click)="copyAddress()">
+    {{ 'site.copy' | tr }}
+  </button>
+</div>
+<p class="mail-help">{{ 'site.mailHelp' | tr }}</p>
+<p class="copy-status" role="status">
+  @if (copyStatus(); as status) {
+    {{ 'site.' + status | tr }}
+  }
+</p>
