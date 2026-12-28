@@ -136,3 +136,20 @@ h3 { font-size: 1.55rem; }
 @media (max-width: 730px) {
   .contact-layout { grid-template-columns: minmax(0, 1fr); }
 }
+
+.venue-home-strip { background:var(--panel); padding-block:48px; margin-bottom: clamp(38px, 7vw, 80px); }
+.directory-promo { display:grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); gap:32px; align-items:center; }
+.directory-promo-cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.directory-promo-cards article { padding:20px; border:1px solid var(--line); border-radius:8px; background:var(--paper); }
+.directory-promo-cards p { margin-top:8px; color:var(--muted-ink); }
+.hosting-credit { margin-bottom:20px; color:var(--muted-ink); }
+.hosting-credit a { text-decoration:underline; }
+.map-frame { position:relative; border:1px solid var(--line); border-radius:6px; overflow:hidden; }
+.venue-map { height:clamp(280px,35vw,420px); background:#dce7dc; z-index:0; }
+.map-controls { display:flex; flex-wrap:wrap; gap:4px; background:var(--paper); padding:6px; border-top:1px solid var(--line); }
+.map-controls .btn { min-width:44px; justify-content:center; }
+.venue-pin { display:grid; place-items:center; background:none; cursor:pointer; padding:0; }
+.venue-pin span { display:block; width:22px; height:22px; border:3px solid #fff; background:#1b3b2b; border-radius:50%; box-shadow:0 1px 5px #0008; }
+.venue-pin.selected span { background:#a43c21; width:26px; height:26px; }
+.venue-pin:focus-visible { outline:3px solid #84250b; border-radius:50%; }
+@media(max-width:730px) { .directory-promo, .directory-promo-cards { grid-template-columns:minmax(0,1fr); } }

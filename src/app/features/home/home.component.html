@@ -4,8 +4,8 @@
     <h1 id="home-title">{{ 'site.heroTitle' | tr }}</h1>
     <p class="lede">{{ 'site.heroIntro' | tr }}</p>
     <div class="actions">
-      <a class="btn btn-primary" routerLink="/contact">{{ 'site.ask' | tr }}</a>
-      <a class="btn btn-outline" href="#projekter">{{ 'site.seeFrejdig' | tr }}</a>
+      <a class="btn btn-primary" routerLink="/venues">{{ 'venues.find' | tr }}</a>
+      <a class="btn btn-outline" routerLink="/contact">{{ 'site.ask' | tr }}</a>
     </div>
   </div>
   <div class="hero-art" aria-hidden="true">
@@ -13,9 +13,24 @@
   </div>
 </section>
 
+<section class="venue-home-strip" aria-labelledby="directory-title">
+  <div class="wrap directory-promo">
+    <div>
+      <p class="eyebrow">{{ 'venues.community' | tr }}</p>
+      <h2 id="directory-title">{{ 'venues.homeTitle' | tr }}</h2>
+      <p class="lede">{{ 'venues.homeIntro' | tr }}</p>
+      <div class="actions"><a class="btn btn-primary" routerLink="/venues">{{ 'venues.openDirectory' | tr }} →</a></div>
+    </div>
+    <div class="directory-promo-cards">
+      <article><h3>{{ 'venues.mapTableTitle' | tr }}</h3><p>{{ 'venues.mapTableText' | tr }}</p></article>
+      <article><h3>{{ 'venues.capacityTitle' | tr }}</h3><p>{{ 'venues.capacityText' | tr }}</p></article>
+    </div>
+  </div>
+</section>
 <section class="wrap section" id="projekter" aria-labelledby="projects-title">
   <p class="eyebrow">{{ 'site.projectsLabel' | tr }}</p>
   <h2 id="projects-title" class="section-title">{{ 'site.projectLead' | tr }}</h2>
+  <p class="hosting-credit">{{ 'venues.hostingCredit' | tr }} <a href="https://notahero.dk/">Not A Hero</a>.</p>
   <div class="feature">
     <div class="feature-art" aria-hidden="true"><img src="/frejdig-mark.svg" width="600" height="360" alt="" /></div>
     <div class="feature-content">
