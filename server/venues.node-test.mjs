@@ -37,3 +37,56 @@ test('live loader uses server-side read-only fixed source, checks both tabs and 
   assert.deepEqual(calls, [['0','GET'],['1649204477','GET']]);
   await assert.rejects(() => createVenueLoader({ id: '' })(), /not configured/);
 });
+
+test('temporary outages only serve a stale snapshot for five minutes after the last successful fetch', async () => {
+  let time = 0, outage = false;
+  const loader = createVenueLoader({ id, now: () => time, request: async url =>
+    outage ? new Response(null, { status: 503 }) :
+      new Response(url.searchParams.get('gid') === '0' ? rows : legend, { headers: { 'content-type': 'text/csv' } }) });
+  assert.equal((await loader()).stale, false);
+  outage = true;
+  time = 60_000;
+  assert.equal((await loader()).stale, true);
+  time = 299_999;
+  assert.equal((await loader()).stale, true);
+  time = 300_000;
+  await assert.rejects(loader, /unavailable/);
+  outage = false;
+  assert.equal((await loader()).stale, false);
+});
+
+test('access denial or schema drift clears the previous snapshot, even during a simultaneous outage', async () => {
+  let time = 0, mode = 'ok';
+  const loader = createVenueLoader({ id, now: () => time, request: async url => {
+    const isVenue = url.searchParams.get('gid') === '0';
+    if (mode === 'denied') return new Response(null, { status: isVenue ? 503 : 403 });
+    if (mode === 'outage') return new Response(null, { status: 503 });
+    return new Response(mode === 'schema' && isVenue ? 'Unexpected' : isVenue ? rows : legend,
+      { headers: { 'content-type': 'text/csv' } });
+  } });
+  for (const errorMode of ['denied', 'schema']) {
+    mode = 'ok';
+    assert.equal((await loader()).venues.length, 1);
+    time += 60_000;
+    mode = errorMode;
+    await assert.rejects(loader, /unavailable/);
+    mode = 'outage';
+    await assert.rejects(loader, /unavailable/);
+  }
+});
+
+test('a removed venue is not restored by a later temporary outage', async () => {
+  let time = 0, currentRows = rows, outage = false;
+  const loader = createVenueLoader({ id, now: () => time, request: async url =>
+    outage ? new Response(null, { status: 503 }) :
+      new Response(url.searchParams.get('gid') === '0' ? currentRows : legend, { headers: { 'content-type': 'text/csv' } }) });
+  assert.equal((await loader()).venues.length, 1);
+  currentRows = header;
+  time += 60_000;
+  assert.equal((await loader()).venues.length, 0);
+  outage = true;
+  time += 60_000;
+  const stale = await loader();
+  assert.equal(stale.stale, true);
+  assert.equal(stale.venues.length, 0);
+});

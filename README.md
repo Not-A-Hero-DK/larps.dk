@@ -32,8 +32,10 @@ community homepage and map/table directory screens. The directory uses
 a read-only same-origin API at `GET /api/venues`. It loads both the
 community sheet's venue and explanation tabs, checks the expected header
 schema, caches a successful response for one minute and labels the last
-successful data stale if a later refresh fails. Personal acquaintance names
-are never sent to the browser. The original source ID and URL are not
+successful data stale for temporary upstream failures, up to five minutes
+from the successful fetch. Access denial, invalid source content or an expired
+snapshot clears the cache. The dedicated personal acquaintance column is
+never sent to the browser. The original source ID and URL are not
 included in the client or public configuration.
 
 For local review use the explicitly labeled synthetic data:
@@ -46,12 +48,26 @@ npm start
 
 For a production deployment, set `VENUE_SHEET_ID` in the **server-only**
 Coolify runtime environment. Do **not** put the ID in the frontend or Git.
-The source needs an anonymous **viewer** link, not an anonymous editor link;
-ask the sheet owner to change sharing before enabling the live public
-directory. Do not expose the original link. Set `VENUE_DEMO` unset or 0
-for production. If configuration/access is missing, the directory reports
-an error rather than showing fictional venues. The text and link fields
-are community-maintained and should be reviewed before publication.
+Leave `VENUE_SHEET_ID` unset and `VENUE_DEMO` unset or 0 until the sheet
+maintainer approves publication:
+- Confirm which rows are intended for public display. The current parser
+  includes every named row; `Tilføjet til hjemmeside` is a source field,
+  not a consent or publication gate.
+- Approve public columns, including free-text descriptions, notes, map and
+  media links. Dropping the acquaintance column and masking email addresses
+  does not anonymize arbitrary text or linked content.
+- If the original sheet is approved for anonymous access, change sharing
+  from editor to **viewer**. Anyone with the viewer link can still read
+  the original columns. Otherwise use an owner-approved automatically
+  synchronized public projection (or a server-authenticated read integration)
+  rather than publishing the private source. The maintainer should still
+  edit only their original sheet.
+
+Do not expose the original link. If configuration/access is missing, the
+directory reports an error rather than showing fictional venues. A successful
+refresh replaces the entire previous snapshot, including removed rows.
+For an urgent withdrawal, unset the server-only sheet ID and redeploy to
+clear the in-memory cache; previously downloaded data cannot be recalled.
 
 The container still listens on port 80, but a small Node.js 24 runtime now
 serves the static Angular files and venue API in the same container; it

@@ -1,4 +1,8 @@
 const maxBytes = 2 * 1024 * 1024;
+const freshFor = 60_000;
+const maxSnapshotAge = 5 * 60_000;
+
+class TemporarySourceError extends Error {}
 const fields = ['name', 'website', 'region', 'place', 'maps', 'beds', 'extraBeds', 'type', 'outdoor', 'previousLarps', null, 'food', 'cleaning', 'accessibility', 'notes', 'media', 'links', 'listed'];
 const headers = ['navn', 'hjemmeside', 'geografi', 'placering', 'google maps link', 'antal overnattende', 'ekstra overnattende', 'opdeling', 'udendørs areal (m2)', 'scenarier tidligere kørt her.', 'personer, der kender lokationen.', 'mad/køkken', 'rengøring', 'kørestolsvenlig?', 'andre noter.', 'links til billeder/video', 'andre links', 'tilføjet til hjemmeside'];
 const tidy = (value) => String(value ?? '').trim();
@@ -89,7 +93,12 @@ async function downloadCsv(id, gid, request = fetch) {
   const signal = AbortSignal.timeout(30000);
   for (let redirects = 0; redirects < 4; redirects++) {
     if (url.protocol !== 'https:' || !(url.hostname === 'docs.google.com' || url.hostname.endsWith('.googleusercontent.com'))) throw new Error('Unexpected source host');
-    const response = await request(url, { method: 'GET', redirect: 'manual', signal });
+    let response;
+    try {
+      response = await request(url, { method: 'GET', redirect: 'manual', signal });
+    } catch {
+      throw new TemporarySourceError('Directory source temporarily unavailable');
+    }
     if (response.status >= 300 && response.status < 400) {
       const next = response.headers.get('location');
       await response.body?.cancel();
@@ -98,6 +107,9 @@ async function downloadCsv(id, gid, request = fetch) {
     }
     if (!response.ok || !response.headers.get('content-type')?.includes('text/csv') || !response.body) {
       await response.body?.cancel();
+      if (response.status === 429 || response.status >= 500) {
+        throw new TemporarySourceError('Directory source temporarily unavailable');
+      }
       throw new Error('Directory source unavailable');
     }
     let bytes = 0;
@@ -125,16 +137,25 @@ export function createVenueLoader({ id, demo, request = fetch, now = Date.now })
       return { ...demoDirectory, demo: true, stale: false, fetchedAt: null };
     }
     if (!id || !/^[\w-]{20,100}$/.test(id)) throw new Error('Directory source not configured');
-    if (last && now() - last.time < 60000) return last.data;
+    if (last && now() - last.time < freshFor) return last.data;
     if (!inFlight) {
       inFlight = (async () => {
         try {
-          const [venues, legend] = await Promise.all([downloadCsv(id, 0, request), downloadCsv(id, 1649204477, request)]);
+          const results = await Promise.allSettled([downloadCsv(id, 0, request), downloadCsv(id, 1649204477, request)]);
+          const failures = results.filter(result => result.status === 'rejected');
+          if (failures.length) {
+            // Access/schema errors in either tab must never be masked by a temporary outage in the other.
+            throw failures.find(result => !(result.reason instanceof TemporarySourceError))?.reason ?? failures[0].reason;
+          }
+          const [venues, legend] = results.map(result => result.value);
           const data = { ...readDirectory(venues, legend, id), demo: false, stale: false, fetchedAt: new Date(now()).toISOString() };
           last = { time: now(), data };
           return data;
-        } catch {
-          if (last) return { ...last.data, stale: true };
+        } catch (error) {
+          if (error instanceof TemporarySourceError && last && now() - last.time < maxSnapshotAge) {
+            return { ...last.data, stale: true };
+          }
+          last = undefined;
           throw new Error('Directory source unavailable');
         } finally { inFlight = undefined; }
       })();
