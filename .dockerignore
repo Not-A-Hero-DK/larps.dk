@@ -3,3 +3,8 @@
 .github
 dist
 node_modules
+
+# Private runtime configuration
+.env
+.env.*
+!.env.example

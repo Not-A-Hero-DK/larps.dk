@@ -2,14 +2,15 @@
   "name": "larpsdk",
   "version": "0.1.0",
   "scripts": {
-    "start": "ng serve --no-hmr",
+    "start": "ng serve --no-hmr --proxy-config proxy.conf.json",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "vitest",
-    "test:run": "vitest run",
-    "test:coverage": "vitest run --coverage",
+    "test:run": "vitest run && npm run test:venues",
+    "test:coverage": "vitest run --coverage && npm run test:venues",
     "test:ui": "vitest --ui",
-    "lint": "ng lint"
+    "lint": "ng lint",
+    "test:venues": "node --test server/venues.node-test.mjs"
   },
   "private": true,
   "dependencies": {
@@ -19,6 +20,7 @@
     "@angular/platform-browser": "^20.2.0",
     "@angular/router": "^20.2.0",
     "@tailwindcss/postcss": "^4.1.12",
+    "leaflet": "^1.9.4",
     "postcss": "^8.5.6",
     "rxjs": "^7.8.2",
     "tailwindcss": "^4.1.12",
@@ -31,6 +33,7 @@
     "@angular/compiler-cli": "^20.2.0",
     "@angular/platform-browser-dynamic": "^20.2.1",
     "@eslint/js": "^9.34.0",
+    "@types/leaflet": "^1.9.21",
     "@vitest/coverage-v8": "^3.2.4",
     "@vitest/ui": "^3.2.4",
     "angular-eslint": "^20.2.0",

@@ -1,0 +1,132 @@
+<section class="wrap venue-page" aria-labelledby="venues-title">
+  <header class="directory-header">
+    <div>
+      <p class="eyebrow">{{ 'venues.community' | tr }}</p>
+      <h1 id="venues-title">{{ 'venues.title' | tr }}</h1>
+      <p class="directory-intro">{{ 'venues.intro' | tr }}</p>
+    </div>
+    <div class="view-switch" role="group" [attr.aria-label]="'venues.view' | tr">
+      @for (view of views; track view) {
+        <button type="button" class="btn" [class.btn-primary]="mode()===view" [class.btn-outline]="mode()!==view"
+          [attr.aria-pressed]="mode()===view" (click)="mode.set(view)">{{ 'venues.' + view | tr }}</button>
+      }
+    </div>
+  </header>
+  @if (directory()?.demo) { <p class="notice" role="status">{{ 'venues.demo' | tr }}</p> }
+  @if (directory()?.stale) { <div class="notice" role="status">{{ 'venues.stale' | tr }} <button type="button" class="btn btn-outline" (click)="load()">{{ 'venues.retry' | tr }}</button></div> }
+  @if (loading()) { <p class="notice" role="status">{{ 'venues.loading' | tr }}</p> }
+  @if (failed()) {
+    <div class="notice" role="alert"><p>{{ 'venues.error' | tr }}</p>
+      <button type="button" class="btn btn-outline" (click)="load()">{{ 'venues.retry' | tr }}</button>
+    </div>
+  }
+  @if (directory(); as data) {
+    @if (mode() === 'legend') {
+      <section class="venue-panel">
+        <h2>{{ 'venues.legend' | tr }}</h2>
+        <p>{{ 'venues.sourceLanguage' | tr }}</p>
+        <dl class="venue-definitions">
+          @for (item of data.legend; track $index) { <dt>{{ item.label }}</dt><dd>{{ item.description }}</dd> }
+        </dl>
+        <h3>{{ 'venues.region' | tr }}</h3>
+        <ul class="legend-list">@for (region of data.regions; track region) { <li>{{ region }}</li> }</ul>
+        <h3>{{ 'venues.type' | tr }}</h3>
+        <ul class="legend-list">@for (category of data.categories; track category) { <li>{{ category }}</li> }</ul>
+        <p>{{ 'venues.private' | tr }}</p>
+      </section>
+    } @else {
+      <section class="venue-panel filters" [attr.aria-label]="'venues.filters' | tr">
+        <label>{{ 'venues.search' | tr }}<input type="search" [placeholder]="'venues.searchPlaceholder' | tr" [ngModel]="filters().query" (ngModelChange)="filter('query',$event)"></label>
+        <label>{{ 'venues.region' | tr }}<select [ngModel]="filters().region" (ngModelChange)="filter('region',$event)">
+          <option value="">{{ 'venues.allRegions' | tr }}</option>
+          <option value="@jutland">{{ 'venues.allJutland' | tr }}</option>
+          <option value="@zealand">{{ 'venues.allZealand' | tr }}</option>
+          @for (region of regions(); track region) { <option [value]="region">{{ region }}</option> }
+        </select></label>
+        <label>{{ 'venues.minBeds' | tr }}<select [ngModel]="filters().beds" (ngModelChange)="filter('beds',$event)">
+          <option value="">{{ 'venues.all' | tr }}</option>
+          @for (beds of ['10','25','50','100','150']; track beds) { <option [value]="beds">≥ {{ beds }}</option> }
+        </select></label>
+        <label>{{ 'venues.type' | tr }}<select [ngModel]="filters().type" (ngModelChange)="filter('type',$event)">
+          <option value="">{{ 'venues.allTypes' | tr }}</option>
+          @for (category of categories(); track category) { <option [value]="category">{{ category }}</option> }
+        </select></label>
+        <label>{{ 'venues.accessFilter' | tr }}<select [ngModel]="filters().access" (ngModelChange)="filter('access',$event)">
+          <option value="">{{ 'venues.all' | tr }}</option>
+          <option value="wheelchair">{{ 'venues.wheelchairYes' | tr }}</option>
+          <option value="outdoor">{{ 'venues.outdoorYes' | tr }}</option>
+        </select></label>
+        <div class="filter-summary">
+          <p role="status">{{ filtered().length }} / {{ data.venues.length }} {{ 'venues.results' | tr }}</p>
+          <button type="button" class="btn btn-outline" (click)="clear()">{{ 'venues.clear' | tr }}</button>
+        </div>
+      </section>
+      @if (filtered().length) {
+        <div class="directory-grid" [class.has-map]="mode()==='map'">
+          @if (mode()==='map') {
+          <section class="venue-panel map-panel">
+              <h2>{{ 'venues.mapHeading' | tr }}</h2>
+              <p class="map-note">{{ 'venues.choosePin' | tr }}</p>
+              <larp-venue-map [venues]="filtered()" [selected]="selectedId()" (selectedVenue)="selectVenue($event)" />
+              @if (unmappedCount()) { <p class="map-note">{{ unmappedCount() }} {{ 'venues.unmapped' | tr }}</p> }
+          </section>
+          } @else {
+          <section class="venue-panel directory-results">
+              <div class="table-scroll" tabindex="0" role="region" [attr.aria-label]="'venues.resultsHeading' | tr">
+                <table>
+                  <thead><tr>@for (field of ['name','region','beds','type','accessibility']; track field) { <th scope="col">{{ 'venues.' + field | tr }}</th> }</tr></thead>
+                  <tbody>@for (venue of filtered(); track venue.id) {
+                    <tr [class.selected-row]="selectedId()===venue.id">
+                      <td><button type="button" class="venue-name" [attr.aria-pressed]="selectedId()===venue.id" (click)="selectVenue(venue.id)">{{ venue.name }}</button></td>
+                      <td>{{ venue.region || ('venues.unknown' | tr) }}</td><td>{{ venue.beds || ('venues.unknown' | tr) }}</td>
+                      <td>{{ venue.type || ('venues.unknown' | tr) }}</td><td>{{ venue.accessibility || ('venues.unknown' | tr) }}</td>
+                    </tr>
+                  }</tbody>
+                </table>
+              </div>
+          </section>
+          }
+          <aside class="venue-panel details" [attr.aria-label]="'venues.selected' | tr">
+            @if (selected(); as venue) {
+              <p class="eyebrow">{{ venue.region || ('venues.unknown' | tr) }}</p>
+              <h2>{{ venue.name }}</h2>
+              <p>{{ venue.place || ('venues.unknown' | tr) }}</p>
+              @if (venue.coordinates?.approximate) { <p class="map-note">{{ 'venues.approximate' | tr }}</p> }
+              <dl class="venue-definitions">
+                @for (key of detailFields; track key) {
+                  <dt>{{ 'venues.' + key | tr }}</dt>
+                  <dd>{{ venue[key] || ('venues.unknown' | tr) }}</dd>
+                }
+                @for (key of linkFields; track key) {
+                  <dt>{{ 'venues.' + key | tr }}</dt>
+                  <dd>
+                    @for (link of venue.linkFields[key]; track $index) { <a [href]="link" target="_blank" rel="noopener noreferrer">{{ link }} ↗</a> }
+                    @empty { {{ venue.linkNotes[key] || ('venues.unknown' | tr) }} }
+                  </dd>
+                }
+                <dt>{{ 'venues.personalContact' | tr }}</dt><dd>{{ 'venues.private' | tr }}</dd>
+              </dl>
+            } @else { <h2>{{ 'venues.selected' | tr }}</h2><p>{{ 'venues.selectHint' | tr }}</p> }
+          </aside>
+          @if (mode()==='map') {
+          <section class="venue-panel results-panel">
+              <h3>{{ 'venues.resultsHeading' | tr }}</h3>
+              <ul class="venue-list">
+                @for (venue of filtered(); track venue.id) {
+                  <li><button type="button" [attr.aria-pressed]="selectedId()===venue.id" (click)="selectVenue(venue.id)">
+                    <strong>{{ venue.name }}</strong>
+                    <span>{{ venue.region || ('venues.unknown' | tr) }} · {{ venue.beds || ('venues.unknown' | tr) }} {{ 'venues.beds' | tr }}</span>
+                    @if (venue.type) { <small>{{ venue.type }}</small> }
+                  </button></li>
+                }
+              </ul>
+          </section>
+          }
+        </div>
+      } @else {
+        <div class="venue-panel notice"><p>{{ 'venues.empty' | tr }}</p><button type="button" class="btn btn-outline" (click)="clear()">{{ 'venues.clear' | tr }}</button></div>
+      }
+    }
+    <p class="source-note">{{ 'venues.sourceLanguage' | tr }} {{ 'venues.sourceNote' | tr }}</p>
+  }
+</section>

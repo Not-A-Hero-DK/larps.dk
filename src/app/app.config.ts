@@ -20,6 +20,7 @@ import {
 
 export const routes: Routes = [
   { path: '', component: HomeComponent },
+  { path: 'venues', loadComponent: () => import('./features/venues/venues.component').then(module => module.VenuesComponent) },
   { path: 'current-projects', component: CurrentProjectsComponent },
   { path: 'previous-projects', component: PreviousProjectsComponent },
   { path: 'about', component: AboutComponent },
