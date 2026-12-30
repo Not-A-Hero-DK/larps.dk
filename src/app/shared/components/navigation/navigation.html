@@ -1,7 +1,7 @@
 <a class="skip-link" href="#main-content">{{ 'site.skip' | tr }}</a>
 <header class="site-header">
   <div class="wrap nav-row">
-    <a class="wordmark" routerLink="/" (click)="closeMobileMenu()">LARPs.dk</a>
+    <a class="wordmark" routerLink="/" (click)="closeMobileMenu()"><img class="wordmark-emblem" src="/larps-icon.svg" alt="" width="40" height="40" /> LARPs.dk</a>
     <nav id="primary-nav" [class.is-open]="isMobileMenuOpen()" [attr.aria-label]="'site.nav' | tr">
       <a routerLink="/venues" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeMobileMenu()">{{ 'venues.nav' | tr }}</a>
       <a routerLink="/" fragment="projekter" (click)="closeMobileMenu()">{{ 'site.projectsLabel' | tr }}</a>

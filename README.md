@@ -101,8 +101,17 @@ cards. The venue map, table and legend are views within the single `/venues`
 route and share its directory preview.
 
 To change preview text, edit `server/share-pages.json`. To regenerate the
-artwork, run `python scripts/generate-share-images.py` with Pillow and FreeType
-with WOFF2 support installed; the generated PNGs are committed, so normal
+artwork and favicon assets, run `python scripts/generate-share-images.py` with Pillow, FreeType
+with WOFF2 support, and Inkscape installed; the generated PNGs are committed, so normal
 builds and the production container need no Python or artwork dependency.
 Run `npm run test:server` to validate response metadata, actual PNG dimensions,
 404 behavior and the unchanged venue API.
+
+### Brand identity
+
+The Nordic Slate palette lives in `src/_brand.scss`. Contrast-safe variants
+for text, controls and dark mode are defined in the theme. The approved
+Connected Stories emblem is kept as the exact vector in
+`public/larps-icon.svg`; its rounded Birch-backed variant is used for
+browser favicons, Apple touch icon and the social cards. The generator
+derives those assets from the source SVG and shared brand tokens.

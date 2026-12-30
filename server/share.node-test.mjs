@@ -93,3 +93,24 @@ test('unknown pages are 404 and noindex; static assets and venue API keep their 
   assert.equal((await get('/api/missing')).status, 404);
   assert.equal((await get('/contact', { method: 'POST' })).status, 405);
 });
+
+test('the approved brand icons are available to browser tabs and home-screen bookmarks', async () => {
+  const page = await get('/');
+  const html = await page.text();
+  assert.ok(html.includes('href="/favicon.ico"'));
+  assert.ok(html.includes('href="/favicon.svg"'));
+  assert.ok(html.includes('href="/apple-touch-icon.png"'));
+  const icon = await get('/favicon.ico');
+  assert.equal(icon.headers.get('content-type'), 'image/x-icon');
+  const ico = Buffer.from(await icon.arrayBuffer());
+  assert.equal(ico.readUInt16LE(2), 1); // ICO format.
+  assert.equal(ico.readUInt16LE(4), 4); // Four conventional resolutions.
+  const svg = await get('/favicon.svg');
+  assert.equal(svg.headers.get('content-type'), 'image/svg+xml');
+  assert.match(await svg.text(), /viewBox="0 0 64 64"/);
+  const touch = await get('/apple-touch-icon.png');
+  assert.equal(touch.headers.get('content-type'), 'image/png');
+  const png = Buffer.from(await touch.arrayBuffer());
+  assert.equal(png.readUInt32BE(16), 180);
+  assert.equal(png.readUInt32BE(20), 180);
+});
