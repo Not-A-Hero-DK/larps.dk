@@ -1,0 +1,50 @@
+{
+  "/": {
+    "title": "LARPs.dk | Lokationer og gratis hosting til rollespil",
+    "description": "Find larp-egnede lokationer i Danmark og Norden, og få hjælp til gratis webhosting til dit rollespilsprojekt gennem Not A Hero.",
+    "image": "home",
+    "label": "FÆLLESSKAB OG RESSOURCER",
+    "heading": ["Et sted til", "dit næste larp."],
+    "caption": ["Lokationsoversigt og gratis webhosting", "til rollespilsprojekter"]
+  },
+  "/venues": {
+    "title": "Lokationer til live-rollespil | LARPs.dk",
+    "description": "Find larp-egnede steder i Danmark og Norden på et interaktivt kort eller i en filtrerbar tabel. Se sengepladser, udearealer og adgangsforhold.",
+    "image": "venues",
+    "label": "FÆLLESSKABETS LOKATIONSOVERSIGT",
+    "heading": ["Find din næste", "larp-lokation."],
+    "caption": ["Danmark og Norden", "Interaktivt kort og filtrerbar tabel"]
+  },
+  "/about": {
+    "title": "Gratis webhosting til rollespilsprojekter | LARPs.dk",
+    "description": "LARPs.dk tilbyder gratis webhosting til larp-projekter gennem Not A Hero. Læs om mulighederne og hvordan jeres projekt kommer online.",
+    "image": "hosting",
+    "label": "GRATIS WEBHOSTING",
+    "heading": ["Få jeres projekt", "online."],
+    "caption": ["Webhosting til rollespilsprojekter", "gennem Not A Hero"]
+  },
+  "/current-projects": {
+    "title": "Projekter | LARPs.dk",
+    "description": "Se rollespilsprojekter, som har deres hjemmeside hos LARPs.dk. Besøg blandt andet Altid Frejdig.",
+    "image": "projects",
+    "label": "PROJEKTER",
+    "heading": ["Rollerne bliver", "til virkelighed."],
+    "caption": ["Besøg fællesskabets projekter", "med webhosting fra LARPs.dk"]
+  },
+  "/previous-projects": {
+    "title": "Tidligere projekter | LARPs.dk",
+    "description": "Her finder du LARPs.dk's side for tidligere projekter. Projektarkivet er endnu ikke offentliggjort.",
+    "image": "archive",
+    "label": "TIDLIGERE PROJEKTER",
+    "heading": ["Projektarkiv", "på vej."],
+    "caption": ["LARPs.dk har endnu ikke", "offentliggjort et projektarkiv"]
+  },
+  "/contact": {
+    "title": "Kontakt og hostingforespørgsler | LARPs.dk",
+    "description": "Har I et larp- eller rollespilsprojekt på vej? Kontakt LARPs.dk om gratis webhosting og muligheder for jeres hjemmeside.",
+    "image": "contact",
+    "label": "KONTAKT",
+    "heading": ["Fortæl om", "jeres projekt."],
+    "caption": ["Spørg om gratis webhosting", "til jeres næste rollespilsprojekt"]
+  }
+}

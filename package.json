@@ -6,11 +6,11 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "vitest",
-    "test:run": "vitest run && npm run test:venues",
-    "test:coverage": "vitest run --coverage && npm run test:venues",
+    "test:run": "vitest run && npm run test:server",
+    "test:coverage": "vitest run --coverage && npm run test:server",
     "test:ui": "vitest --ui",
     "lint": "ng lint",
-    "test:venues": "node --test server/venues.node-test.mjs"
+    "test:server": "node --test server/*.node-test.mjs"
   },
   "private": true,
   "dependencies": {

@@ -86,3 +86,23 @@ Run `npm run test:coverage` (includes the Node parser/API unit suite),
 `npm run lint` and `npm run build` before submitting changes.
 
 The map uses OpenStreetMap tiles with attribution and a simplified local Natural Earth 1:50m country outline (public domain) as a geographic fallback. Source: https://www.naturalearthdata.com/about/terms-of-use/.
+
+### Link previews
+
+The production Node server returns Open Graph, X/Twitter and canonical metadata
+directly in the initial HTML for each of the six public routes. Crawlers do
+not need to execute Angular or query the venue source. Each route has a
+separate 1200 × 630 PNG; the map illustration is decorative, not a depiction
+of actual venue locations. The public URLs have no language parameter (the
+language toggle is stored locally), so share previews use the site's default
+Danish language. Home-page fragments such as `/#hosting` necessarily share
+the home preview; share `/about` or `/current-projects` for their specific
+cards. The venue map, table and legend are views within the single `/venues`
+route and share its directory preview.
+
+To change preview text, edit `server/share-pages.json`. To regenerate the
+artwork, run `python scripts/generate-share-images.py` with Pillow and FreeType
+with WOFF2 support installed; the generated PNGs are committed, so normal
+builds and the production container need no Python or artwork dependency.
+Run `npm run test:server` to validate response metadata, actual PNG dimensions,
+404 behavior and the unchanged venue API.
