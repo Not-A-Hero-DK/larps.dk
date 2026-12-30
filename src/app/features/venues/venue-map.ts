@@ -38,6 +38,9 @@ export class VenueMap implements OnDestroy {
       this.map = L.map(this.mapElement().nativeElement, { zoomControl: false, scrollWheelZoom: false, attributionControl: true })
         .setView([55.9, 10.4], 7);
       const map = this.map;
+      const palette = getComputedStyle(this.mapElement().nativeElement);
+      const outlineColor = palette.getPropertyValue('--brand-lichen').trim();
+      const landColor = palette.getPropertyValue('--brand-birch').trim();
       map.createPane('geographic-outline').style.zIndex = '190';
       void fetch('/assets/maps/europe.geojson').then(response => {
         if (!response.ok) throw new Error('Outline unavailable');
@@ -47,7 +50,7 @@ export class VenueMap implements OnDestroy {
         L.geoJSON(geography, {
           pane: 'geographic-outline', interactive: false,
           attribution: '<a href="https://www.naturalearthdata.com/">Natural Earth</a> (public domain)',
-          style: { color: '#80917c', weight: 1, fillColor: '#f4f3e7', fillOpacity: 1 },
+          style: { color: outlineColor, weight: 1, fillColor: landColor, fillOpacity: 1 },
         }).addTo(map);
       }).catch(() => undefined);
       this.markers = L.layerGroup().addTo(this.map);

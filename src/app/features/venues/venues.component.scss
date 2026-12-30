@@ -19,7 +19,7 @@
 .venue-list { list-style:none; padding:0; margin-top:12px; max-height: 340px; overflow:auto; }
 .venue-list li+li { border-top:1px solid var(--line); }
 .venue-list button { background:var(--paper); color:var(--ink); text-align:left; width:100%; padding:10px; min-height:52px; display:grid; gap:2px; overflow-wrap:anywhere; }
-.venue-list button[aria-pressed=true], .selected-row { background:var(--pine); color:var(--on-pine); }
+.venue-list button[aria-pressed=true], .selected-row { background:var(--surface-contrast); color:var(--on-surface-contrast); box-shadow:inset 4px 0 var(--brand-amber-light); }
 .venue-list small { font-size:.8rem; }
 .venue-definitions { display:grid; grid-template-columns:minmax(100px,.8fr) minmax(0,1.2fr); gap:8px 14px; margin-block:18px; }
 .venue-definitions dt { font-weight:700; }
