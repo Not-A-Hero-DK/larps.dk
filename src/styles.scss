@@ -143,8 +143,6 @@ h3 { font-size: 1.55rem; }
 .directory-promo-cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
 .directory-promo-cards article { padding:20px; border:1px solid var(--line); border-radius:8px; background:var(--paper); }
 .directory-promo-cards p { margin-top:8px; color:var(--muted-ink); }
-.hosting-credit { margin-bottom:20px; color:var(--muted-ink); }
-.hosting-credit a { text-decoration:underline; }
 .map-frame { position:relative; border:1px solid var(--line); border-radius:6px; overflow:hidden; }
 .venue-map { height:clamp(280px,35vw,420px); background:var(--brand-lichen-tint); z-index:0; }
 .map-controls { display:flex; flex-wrap:wrap; gap:4px; background:var(--paper); padding:6px; border-top:1px solid var(--line); }
