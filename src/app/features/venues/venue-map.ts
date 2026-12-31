@@ -38,6 +38,10 @@ export class VenueMap implements OnDestroy {
       this.map = L.map(this.mapElement().nativeElement, { zoomControl: false, scrollWheelZoom: false, attributionControl: true })
         .setView([55.9, 10.4], 7);
       const map = this.map;
+      const leafletCredit = map.attributionControl.options.prefix;
+      if (typeof leafletCredit === 'string') {
+        map.attributionControl.setPrefix(leafletCredit.replace('<a ', '<a target="_blank" rel="noopener noreferrer" '));
+      }
       const palette = getComputedStyle(this.mapElement().nativeElement);
       const outlineColor = palette.getPropertyValue('--brand-lichen').trim();
       const landColor = palette.getPropertyValue('--brand-birch').trim();
@@ -49,13 +53,13 @@ export class VenueMap implements OnDestroy {
         if (this.map !== map) return;
         L.geoJSON(geography, {
           pane: 'geographic-outline', interactive: false,
-          attribution: '<a href="https://www.naturalearthdata.com/">Natural Earth</a> (public domain)',
+          attribution: '<a target="_blank" rel="noopener noreferrer" href="https://www.naturalearthdata.com/">Natural Earth</a> (public domain)',
           style: { color: outlineColor, weight: 1, fillColor: landColor, fillOpacity: 1 },
         }).addTo(map);
       }).catch(() => undefined);
       this.markers = L.layerGroup().addTo(this.map);
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+        attribution: '&copy; <a target="_blank" rel="noopener noreferrer" href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
         maxZoom: 19,
       }).on('tileerror', () => this.tilesUnavailable.set(true))
         .on('tileload', () => this.tilesUnavailable.set(false)).addTo(this.map);

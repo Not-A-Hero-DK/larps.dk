@@ -1,0 +1,15 @@
+<a class="feature project-card" [href]="project().website" target="_blank" rel="noopener noreferrer">
+  <div class="feature-art" aria-hidden="true">
+    <img [src]="project().image" [width]="project().imageWidth" [height]="project().imageHeight" alt="" loading="lazy" />
+  </div>
+  <div class="feature-content">
+    <p class="eyebrow">{{ project().year }}</p>
+    @if (headingLevel() === 3) {
+      <h3>{{ project().name }}</h3>
+    } @else {
+      <h2>{{ project().name }}</h2>
+    }
+    <span class="project-visit">{{ 'site.visit' | tr }} <span aria-hidden="true">↗</span></span>
+    <span class="sr-only">{{ 'site.newTab' | tr }}</span>
+  </div>
+</a>

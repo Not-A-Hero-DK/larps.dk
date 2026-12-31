@@ -27,7 +27,7 @@ const meta = (html, attribute, key) =>
   html.match(new RegExp(`<meta ${attribute}="${key}" content="([^"]*)"[^>]*>`))?.[1];
 
 test('every public route returns direct crawler-ready metadata and its own PNG', async () => {
-  const routes = ['/', '/venues', '/about', '/current-projects', '/previous-projects', '/contact'];
+  const routes = ['/', '/venues', '/about', '/projects', '/previous-projects', '/contact'];
   assert.deepEqual(Object.keys(pages).sort(), routes.sort());
   const images = new Set();
   for (const route of routes) {
@@ -49,7 +49,7 @@ test('every public route returns direct crawler-ready metadata and its own PNG',
     assert.ok(html.includes(`<link rel="canonical" href="https://larps.dk${route}">`));
     assert.ok(html.includes('<larp-root>'));
     const image = meta(html, 'property', 'og:image');
-    assert.equal(image, 'https://larps.dk/assets/share/' + pages[route].image + '.png');
+    assert.equal(image, 'https://larps.dk/assets/share/' + pages[route].image + '.png?v=2');
     assert.equal(meta(html, 'name', 'twitter:image'), image);
     images.add(image);
     const asset = await get(new URL(image).pathname);
@@ -76,6 +76,15 @@ test('queries, trailing slashes, index.html and supplied host do not change cano
   const head = await get('/venues/', { method: 'HEAD' });
   assert.equal(head.status, 200);
   assert.equal(await head.text(), '');
+});
+
+test('old project URLs redirect to the canonical shareable projects page', async () => {
+  const response = await get('/current-projects/?utm_source=old', { redirect: 'manual' });
+  assert.equal(response.status, 308);
+  assert.equal(response.headers.get('location'), '/projects?utm_source=old');
+  const current = await get('/current-projects');
+  assert.equal(current.status, 200);
+  assert.equal(meta(await current.text(), 'property', 'og:url'), 'https://larps.dk/projects');
 });
 
 test('unknown pages are 404 and noindex; static assets and venue API keep their behavior', async () => {

@@ -29,10 +29,10 @@ describe('LocaleService', () => {
     const service = TestBed.inject(LocaleService);
     const http = TestBed.inject(HttpTestingController);
     const loaded = service.loadTranslations();
-    http.expectOne('/assets/locales/en.json?v=4').flush({ nav: { home: 'Home' } });
-    http.expectOne('/assets/locales/da.json?v=4').flush({ nav: { home: 'Hjem' } });
+    http.expectOne('/assets/locales/en.json?v=5').flush({ nav: { home: 'Home' } });
+    http.expectOne('/assets/locales/da.json?v=5').flush({ nav: { home: 'Forside' } });
     await loaded;
-    expect(service.translate('nav.home')).toBe('Hjem');
+    expect(service.translate('nav.home')).toBe('Forside');
     service.setDanishLocale(false);
     expect(service.translate('nav.home')).toBe('Home');
     expect(service.translate('missing.key')).toBe('missing.key');
@@ -43,8 +43,8 @@ describe('LocaleService', () => {
     const http = TestBed.inject(HttpTestingController);
     const log = vi.spyOn(console, 'error').mockImplementation(() => undefined);
     const loaded = service.loadTranslations();
-    http.expectOne('/assets/locales/en.json?v=4').flush({});
-    http.expectOne('/assets/locales/da.json?v=4').flush(null, { status: 500, statusText: 'Error' });
+    http.expectOne('/assets/locales/en.json?v=5').flush({});
+    http.expectOne('/assets/locales/da.json?v=5').flush(null, { status: 500, statusText: 'Error' });
     await loaded;
     expect(service.translate('nav.home')).toBe('nav.home');
     expect(log).toHaveBeenCalled();

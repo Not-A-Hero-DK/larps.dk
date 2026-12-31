@@ -32,17 +32,7 @@
   <p class="eyebrow">{{ 'site.projectsLabel' | tr }}</p>
   <h2 id="projects-title" class="section-title">{{ 'site.projectLead' | tr }}</h2>
 
-  <div class="feature">
-    <div class="feature-art" aria-hidden="true"><img src="/frejdig-mark.svg" width="600" height="360" alt="" /></div>
-    <div class="feature-content">
-      <p class="eyebrow">{{ 'site.featured' | tr }}</p>
-      <h3>Altid Frejdig</h3>
-      <p>{{ 'site.frejdig' | tr }}</p>
-      <a class="btn btn-outline" href="https://altidfrejdig.larps.dk/">
-        {{ 'site.visit' | tr }} <span aria-hidden="true">↗</span>
-      </a>
-    </div>
-  </div>
+  <larp-project-card [project]="featuredProject" [headingLevel]="3" />
 </section>
 
 <section class="venue-home-strip" aria-labelledby="directory-title">

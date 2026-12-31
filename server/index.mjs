@@ -24,7 +24,12 @@ export function createAppServer({
       res.end(req.method === 'HEAD' ? undefined : content);
     };
     if (!['GET', 'HEAD'].includes(req.method)) return send(405, 'text/plain', 'Method not allowed');
-    const path = new URL(req.url, 'http://localhost').pathname;
+    const requestUrl = new URL(req.url, 'http://localhost');
+    const path = requestUrl.pathname;
+    if (path.replace(/\/+$/, '') === '/current-projects') {
+      res.setHeader('Location', '/projects' + requestUrl.search);
+      return send(308, 'text/plain', 'Moved to /projects');
+    }
     if (path === '/api/venues') {
       try { return send(200, mime['.json'], JSON.stringify(await loadVenues()), 'no-store'); }
       catch { return send(503, mime['.json'], JSON.stringify({ error: 'directory_unavailable' }), 'no-store'); }
