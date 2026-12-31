@@ -28,7 +28,9 @@
 .venue-definitions dt { font-weight:700; min-width:0; overflow-wrap:anywhere; }
 .legend-definitions { grid-template-columns:fit-content(min(18rem,36%)) minmax(0,1fr); }
 .venue-definitions dd { margin:0; min-width:0; overflow-wrap:anywhere; white-space:pre-wrap; }
-.venue-definitions a { display:inline-flex; min-height:44px; align-items:center; margin-right:12px; text-decoration:underline; }
+.venue-definitions a { display:inline-flex; min-height:44px; max-width:100%; align-items:center; gap:4px; margin-right:12px; text-decoration:underline; }
+.venue-definitions a span { min-width:0; overflow-wrap:anywhere; }
+.correction-link { display:inline-flex; align-items:center; gap:6px; min-height:44px; color:var(--accent-ink); font-size:.9rem; text-decoration:underline; text-underline-offset:.2em; }
 .details { scroll-margin-top:16px; }
 .table-scroll { overflow-y:auto; max-height:640px; container-type:inline-size; }
 table { border-collapse:collapse; width:100%; table-layout:fixed; font-size:.9rem; }

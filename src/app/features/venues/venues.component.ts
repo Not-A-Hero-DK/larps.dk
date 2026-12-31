@@ -5,7 +5,7 @@ import { FormsModule } from '@angular/forms';
 import { TranslatePipe } from '@shared/pipes';
 import { LocaleService } from '@shared/services';
 import { VenueMap } from './venue-map';
-import { emptyFilters, filterVenues, VenueDirectory, VenueFilters, formatLegendLabel } from './venue.types';
+import { emptyFilters, filterVenues, VenueDirectory, VenueFilters, formatLegendLabel, correctionMailto, readableVenueLink } from './venue.types';
 
 @Component({
   selector: 'larp-venues',
@@ -30,6 +30,12 @@ export class VenuesComponent {
   readonly regions = computed(() => [...new Set([...(this.directory()?.regions ?? []), ...(this.directory()?.venues ?? []).map(venue => venue.region)])].filter(Boolean));
   readonly categories = computed(() => [...new Set([...(this.directory()?.categories ?? []), ...(this.directory()?.venues ?? []).map(venue => venue.type)])].filter(Boolean));
   readonly unmappedCount = computed(() => this.filtered().filter(venue => !venue.coordinates).length);
+  readonly correctionLink = computed(() => {
+    const venue = this.selected();
+    if (!venue) return '';
+    return correctionMailto(venue.name, this.locale.translate('venues.correctionSubject'),
+      this.locale.translate('venues.correctionIntro'), this.locale.translate('venues.correctionPrompt'));
+  });
   readonly tableDetailFields = ['region', 'beds', 'type', 'accessibility'] as const;
   readonly tableFields = ['name', ...this.tableDetailFields] as const;
   readonly detailFields = ['beds', 'extraBeds', 'type', 'outdoor', 'food', 'cleaning', 'accessibility', 'previousLarps', 'notes'] as const;
@@ -49,6 +55,9 @@ export class VenuesComponent {
   }
   public legendLabel(label: string): string {
     return formatLegendLabel(label, key => this.locale.translate(key));
+  }
+  public linkLabel(field: (typeof this.linkFields)[number], link: string, index: number, total: number): string {
+    return readableVenueLink(field, link, index, total, this.locale.translate('venues.shortLink'));
   }
   public clear() { this.filters.set({ ...emptyFilters }); }
   public selectVenue(id: string) { this.selectedId.set(id); }

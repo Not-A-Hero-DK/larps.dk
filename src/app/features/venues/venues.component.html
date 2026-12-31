@@ -99,11 +99,14 @@
                 @for (key of linkFields; track key) {
                   <dt>{{ 'venues.' + key | tr }}</dt>
                   <dd>
-                    @for (link of venue.linkFields[key]; track $index) { <a [href]="link" target="_blank" rel="noopener noreferrer">{{ link }} <svg class="external-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4H4a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h7a1 1 0 0 0 1-1v-2M9 3h4v4M13 3 7 9"/></svg></a> }
+                    @for (link of venue.linkFields[key]; track $index) {
+                      <a [href]="link" target="_blank" rel="noopener noreferrer" [attr.title]="link" [attr.aria-label]="('venues.' + key | tr) + ': ' + linkLabel(key, link, $index, $count) + ' (' + ('site.newTab' | tr) + ')'"><span>{{ linkLabel(key, link, $index, $count) }}</span> <svg class="external-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4H4a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h7a1 1 0 0 0 1-1v-2M9 3h4v4M13 3 7 9"/></svg></a>
+                    }
                     @empty { {{ venue.linkNotes[key] || ('venues.unknown' | tr) }} }
                   </dd>
                 }
               </dl>
+              <a class="correction-link" [href]="correctionLink()">{{ 'venues.suggestCorrection' | tr }} <svg class="external-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="12" height="10" rx="1.5"/><path d="m3 5 5 4 5-4"/></svg></a>
             } @else { <h2>{{ 'venues.selected' | tr }}</h2><p>{{ 'venues.selectHint' | tr }}</p> }
           </aside>
           @if (mode()==='map') {

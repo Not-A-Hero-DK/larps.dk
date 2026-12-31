@@ -92,3 +92,33 @@ export function formatLegendLabel(label: string, translate: (key: string) => str
   }
   return clean.charAt(0).toLocaleUpperCase('da-DK') + clean.slice(1);
 }
+
+// Mailto only opens the visitor's own email client; it never submits a correction.
+export function correctionMailto(name: string, subjectPrefix: string, intro: string, prompt: string): string {
+  const cleanName = name.replace(/\s+/g, ' ').trim();
+  const subject = subjectPrefix + ': ' + cleanName;
+  const body = intro + '\n' + cleanName + '\n\n' + prompt + '\n';
+  return 'mailto:hosting@larps.dk?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+}
+
+export function readableVenueLink(field: keyof Venue['linkFields'], url: string, index: number, total: number, shortLink: string): string {
+  if (field !== 'maps' && field !== 'media') return url;
+  let label = shortLink;
+  if (field === 'media') {
+    try {
+      const host = new URL(url).hostname.toLowerCase();
+      const is = (domain: string) => host === domain || host.endsWith('.' + domain);
+      if (is('youtube.com') || is('youtu.be') || is('youtube-nocookie.com')) label = 'YouTube';
+      else if (is('vimeo.com')) label = 'Vimeo';
+      else if (is('facebook.com') || is('fb.watch')) label = 'Facebook';
+      else if (is('instagram.com')) label = 'Instagram';
+      else if (is('drive.google.com')) label = 'Google Drive';
+      else if (is('photos.google.com') || is('photos.app.goo.gl')) label = 'Google Photos';
+      else if (is('airbnb.dk') || is('airbnb.com')) label = 'Airbnb';
+      else if (is('flickr.com') || is('flic.kr')) label = 'Flickr';
+      else if (is('dropbox.com')) label = 'Dropbox';
+      else label = host.replace(/^www\./, '') || shortLink;
+    } catch { /* The API already validates public URLs; keep a safe fallback label. */ }
+  }
+  return total > 1 ? label + ' ' + (index + 1) : label;
+}
