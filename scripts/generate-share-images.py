@@ -120,7 +120,7 @@ def render(page, emblem):
 
 def build_emblem_assets(work):
     """Use the precise approved Stitch geometry, with a Birch field for dark surfaces."""
-    public = ROOT / "public"
+    public = ROOT / "public/assets/brand/connected-stories-v1"
     ns = "http://www.w3.org/2000/svg"
     ET.register_namespace("", ns)
     favicon = ET.parse(public / "larps-icon.svg")

@@ -71,10 +71,9 @@ clear the in-memory cache; previously downloaded data cannot be recalled.
 
 The container still listens on port 80, but a small Node.js 24 runtime now
 serves the static Angular files and venue API in the same container; it
-retains direct SPA links and no-cache translation loading. The existing
-static GitHub Pages build can still show the homepage and hosting/contact
-pages, but needs the Node runtime for the live directory. The old Nginx
-configuration is only a static-hosting fallback, not the container entrypoint.
+retains direct SPA links and no-cache translation loading. GitHub Actions
+runs build, lint and tests; Coolify deploys the production container. The old Nginx configuration is only a static-hosting
+fallback, not the container entrypoint.
 
 The map uses Leaflet and OpenStreetMap's public interactive tiles with
 visible attribution. It only maps points actually identifiable in the
@@ -112,6 +111,10 @@ Run `npm run test:server` to validate response metadata, actual PNG dimensions,
 The Nordic Slate palette lives in `src/_brand.scss`. Contrast-safe variants
 for text, controls and dark mode are defined in the theme. The approved
 Connected Stories emblem is kept as the exact vector in
-`public/larps-icon.svg`; its rounded Birch-backed variant is used for
-browser favicons, Apple touch icon and the social cards. The generator
+`public/assets/brand/connected-stories-v1/larps-icon.svg`. Its rounded
+Birch-backed variant is used for browser favicons, Apple touch icon and
+the social cards. The generator
 derives those assets from the source SVG and shared brand tokens.
+The versioned directory avoids stale browser and CDN icon caches; when
+changing the emblem or generated icons, use a new versioned path and update
+the references, compatibility aliases and generator together.
