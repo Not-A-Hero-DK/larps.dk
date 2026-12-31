@@ -31,14 +31,6 @@
     "heading": ["Se projekterne", "på nettet"],
     "caption": ["Besøg Altid Frejdig", "med gratis hosting fra LARPs.dk"]
   },
-  "/previous-projects": {
-    "title": "Tidligere projekter | LARPs.dk",
-    "description": "Vi har endnu ikke samlet et arkiv over de tidligere hjemmesider. Se i stedet oversigten over projekter.",
-    "image": "archive",
-    "label": "TIDLIGERE PROJEKTER",
-    "heading": ["Tidligere", "projekter"],
-    "caption": ["Vi har endnu ikke samlet et arkiv.", "Se i stedet projektoversigten."]
-  },
   "/contact": {
     "title": "Kontakt om gratis hosting | LARPs.dk",
     "description": "Har I et rollespil på vej og brug for hjemmesideplads? Fortæl os om projektet, så vi kan afklare mulighederne for gratis hosting.",

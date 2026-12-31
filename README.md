@@ -89,14 +89,14 @@ The map uses OpenStreetMap tiles with attribution and a simplified local Natural
 ### Link previews
 
 The production Node server returns Open Graph, X/Twitter and canonical metadata
-directly in the initial HTML for each of the six public routes. Crawlers do
+directly in the initial HTML for each of the five public routes. Crawlers do
 not need to execute Angular or query the venue source. Each route has a
 separate 1200 × 630 PNG; the map illustration is decorative, not a depiction
 of actual venue locations. The public URLs have no language parameter (the
 language toggle is stored locally), so share previews use the site's default
 Danish language. Home-page fragments such as `/#hosting` necessarily share
 the home preview; share `/about` or `/projects` for their specific
-cards. The former `/current-projects` URL redirects to `/projects`. The
+cards. The former `/current-projects` and `/previous-projects` URLs redirect to `/projects`. The
 venue map, table and legend are views within the single `/venues`
 route and share its directory preview.
 
@@ -121,3 +121,6 @@ derives those assets from the source SVG and shared brand tokens.
 The versioned directory avoids stale browser and CDN icon caches; when
 changing the emblem or generated icons, use a new versioned path and update
 the references, compatibility aliases and generator together.
+
+The Not A Hero footer icon uses the official vector at
+https://notahero.dk/assets/images/logo.svg, stored locally.

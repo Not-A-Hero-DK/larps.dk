@@ -31,15 +31,12 @@
     "skip": "Gå til indhold",
     "footer": "Gratis hosting og en oversigt over spillesteder til rollespil.",
     "footerCredit": "LARPs.dk drives og finansieres af",
-    "archive": "Tidligere projekter",
-    "archiveIntro": "Vi har endnu ikke samlet et arkiv over de tidligere hjemmesider. Se i stedet oversigten over projekter.",
     "notFound": "Siden findes ikke",
     "projectLead": "Rollespil med en hjemmeside hos os",
     "contactTips": "Fortæl os gerne",
     "contactTipName": "Hvad jeres rollespil hedder, og hvad det handler om",
     "contactTipUse": "Hvad I vil bruge hjemmesiden til, og om I har en i forvejen",
     "contactTipDomain": "Om I allerede har en webadresse (et domæne)",
-    "directEmail": "Send os en mail",
     "notFoundHint": "På forsiden finder I gratis hosting og oversigten over spillesteder.",
     "hostingTitle": "Gratis hjemmesideplads til rollespil",
     "hostingIntro": "Not A Hero driver og finansierer LARPs.dk som et frivilligt bidrag til rollespilsmiljøet. Vi stiller gratis hjemmesideplads til rådighed for rollespilsarrangører.",
@@ -114,5 +111,8 @@
     "mapUnavailable": "Det detaljerede kort er ikke tilgængeligt lige nu. I kan stadig se stedernes placering og bruge listen.",
     "allJutland": "Hele Jylland",
     "allZealand": "Hele Sjælland"
+  },
+  "projects": {
+    "altidFrejdigDescription": "er et historisk LARP om hverdagsliv, relationer og moralske valg i en lille midtjysk landsby under den tyske besættelse 1940–45."
   }
 }

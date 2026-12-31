@@ -26,7 +26,7 @@ export function createAppServer({
     if (!['GET', 'HEAD'].includes(req.method)) return send(405, 'text/plain', 'Method not allowed');
     const requestUrl = new URL(req.url, 'http://localhost');
     const path = requestUrl.pathname;
-    if (path.replace(/\/+$/, '') === '/current-projects') {
+    if (['/current-projects', '/previous-projects'].includes(path.replace(/\/+$/, ''))) {
       res.setHeader('Location', '/projects' + requestUrl.search);
       return send(308, 'text/plain', 'Moved to /projects');
     }

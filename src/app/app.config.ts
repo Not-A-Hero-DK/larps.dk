@@ -16,7 +16,6 @@ import {
   ProjectsComponent,
   HomeComponent,
   NotFoundComponent,
-  PreviousProjectsComponent,
 } from './features';
 
 export const routes: Routes = [
@@ -24,7 +23,7 @@ export const routes: Routes = [
   { path: 'venues', title: sharePages['/venues'].title, loadComponent: () => import('./features/venues/venues.component').then(module => module.VenuesComponent) },
   { path: 'projects', title: sharePages['/projects'].title, component: ProjectsComponent },
   { path: 'current-projects', redirectTo: 'projects', pathMatch: 'full' },
-  { path: 'previous-projects', title: sharePages['/previous-projects'].title, component: PreviousProjectsComponent },
+  { path: 'previous-projects', redirectTo: 'projects', pathMatch: 'full' },
   { path: 'about', title: sharePages['/about'].title, component: AboutComponent },
   { path: 'contact', title: sharePages['/contact'].title, component: ContactComponent },
   { path: '**', title: 'Siden blev ikke fundet | LARPs.dk', component: NotFoundComponent },

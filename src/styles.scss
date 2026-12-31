@@ -128,7 +128,7 @@ h3 { font-size: 1.55rem; }
 .copy-status:empty { margin: 0; }
 .site-footer { border-top: 1px solid var(--line); background: var(--panel); padding-block: 24px; }
 .site-footer p { color: var(--muted-ink); }
-.site-footer .footer-credit { display:inline; min-height:0; color:var(--ink); text-decoration:underline; text-underline-offset:.2em; }
+.site-footer .footer-credit { display:inline-flex; align-items:center; gap:4px; min-height:0; color:var(--ink); text-decoration:underline; text-underline-offset:.2em; }
 @media (max-width: 730px) {
   .nav-row { min-height: 64px; gap: 0 8px; }
   .wordmark { font-size: 1.45rem; }
@@ -154,6 +154,10 @@ h3 { font-size: 1.55rem; }
 .callout .btn-primary { background: var(--brand-birch); color: var(--brand-slate); }
 .callout .btn-outline { color: var(--on-surface-contrast); border-color: var(--brand-on-slate-muted); }
 .callout .copy-address { color: var(--on-surface-contrast); }
+.footer-company-logo { width: 18px; height: 20px; object-fit: contain; flex: none; }
+[data-theme='dark'] .footer-company-logo { filter: invert(1); }
+.footer-contact { display: flex; flex-wrap: wrap; gap: 0 20px; align-items: center; }
+.footer-contact a { overflow-wrap: anywhere; }
 .contact-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: clamp(28px, 6vw, 80px); }
 .contact-layout .contact-panel { margin-top: 0; }
 .contact-tips { margin-top: 28px; }

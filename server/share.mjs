@@ -8,7 +8,7 @@ const meta = (attribute, name, content) => `<meta ${attribute}="${name}" content
 
 export function resolveSharePage(path) {
   const canonicalPath = path.replace(/\/+$/, '') || '/';
-  const route = canonicalPath === '/index.html' ? '/' : canonicalPath === '/current-projects' ? '/projects' : canonicalPath;
+  const route = canonicalPath === '/index.html' ? '/' : ['/current-projects', '/previous-projects'].includes(canonicalPath) ? '/projects' : canonicalPath;
   const page = Object.hasOwn(pages, route) ? pages[route] : undefined;
   return { page, route };
 }

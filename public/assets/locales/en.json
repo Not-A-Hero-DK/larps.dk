@@ -31,15 +31,12 @@
     "skip": "Skip to content",
     "footer": "Free hosting and a directory of venues for larps.",
     "footerCredit": "LARPs.dk is run and funded by",
-    "archive": "Past projects",
-    "archiveIntro": "We haven't put together an archive of previous websites yet. In the meantime, browse the project directory.",
     "notFound": "Page not found",
     "projectLead": "Larps with a website hosted here",
     "contactTips": "It would help to know",
     "contactTipName": "Your larp's name and what it's about",
     "contactTipUse": "What you want to use your website for, and whether you already have one",
     "contactTipDomain": "Whether you already have a domain name",
-    "directEmail": "Send us an email",
     "notFoundHint": "Visit the homepage to find free hosting and the venue directory.",
     "hostingTitle": "Free website hosting for larps",
     "hostingIntro": "Not A Hero runs and funds LARPs.dk as a voluntary contribution to the larp community. We offer free website hosting to larp organisers.",
@@ -114,5 +111,8 @@
     "mapUnavailable": "The detailed map is unavailable right now. You can still see the venues' locations and use the list.",
     "allJutland": "All Jutland",
     "allZealand": "All Zealand"
+  },
+  "projects": {
+    "altidFrejdigDescription": "is a historical larp about everyday life, relationships and moral choices in a small village in central Jutland during the German occupation of Denmark, 1940–45."
   }
 }

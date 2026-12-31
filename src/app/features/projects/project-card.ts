@@ -4,6 +4,7 @@ import { TranslatePipe } from '@shared/pipes';
 interface HostedProject {
   name: string;
   year: number;
+  descriptionKey: string;
   website: string;
   image: string;
   imageWidth: number;
@@ -14,6 +15,7 @@ export const HOSTED_PROJECTS: readonly HostedProject[] = [
   {
     name: 'Altid Frejdig',
     year: 2026,
+    descriptionKey: 'projects.altidFrejdigDescription',
     website: 'https://altidfrejdig.larps.dk/',
     image: '/assets/projects/altid-frejdig-homepage.jpg',
     imageWidth: 835,
