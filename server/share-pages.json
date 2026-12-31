@@ -1,0 +1,50 @@
+{
+  "/": {
+    "title": "Gratis hjemmesideplads til rollespil | LARPs.dk",
+    "description": "Not A Hero stiller gratis webhosting til rådighed for rollespilsarrangører. Fortæl os om jeres projekt, eller find et spillested til jeres næste rollespil.",
+    "image": "home",
+    "label": "GRATIS HOSTING TIL ROLLESPIL",
+    "heading": ["Få jeres rollespil", "på nettet."],
+    "caption": ["Gratis hjemmesideplads til arrangører", "og en oversigt over spillesteder"]
+  },
+  "/venues": {
+    "title": "Find spillesteder til rollespil | LARPs.dk",
+    "description": "Find steder til jeres næste rollespil i Danmark og Norden. Brug kortet eller tabellen til at se sengepladser, udearealer og adgangsforhold.",
+    "image": "venues",
+    "label": "FIND ET STED AT SPILLE",
+    "heading": ["Find et sted til", "jeres rollespil."],
+    "caption": ["Spillesteder i Danmark og Norden", "Kort, sengepladser og adgang"]
+  },
+  "/about": {
+    "title": "Gratis hosting til rollespil | LARPs.dk",
+    "description": "LARPs.dk er et frivilligt initiativ, som Not A Hero driver og finansierer. Læs om gratis hjemmesideplads, og hvordan I kommer i gang.",
+    "image": "hosting",
+    "label": "GRATIS HJEMMESIDEPLADS",
+    "heading": ["Gratis hosting", "til jeres rollespil."],
+    "caption": ["Har I en eksisterende hjemmeside", "eller starter I fra bunden?"]
+  },
+  "/current-projects": {
+    "title": "Aktuelle projekter | LARPs.dk",
+    "description": "Se Altid Frejdig, et liverollespil, der har sin hjemmeside hos LARPs.dk med gratis hosting gennem Not A Hero.",
+    "image": "projects",
+    "label": "AKTUELLE PROJEKTER",
+    "heading": ["Se projekterne", "på nettet."],
+    "caption": ["Besøg Altid Frejdig", "med gratis hosting fra LARPs.dk"]
+  },
+  "/previous-projects": {
+    "title": "Tidligere projekter | LARPs.dk",
+    "description": "Vi har endnu ikke samlet et arkiv over de tidligere hjemmesider. Se de projekter, der har en hjemmeside hos os i dag.",
+    "image": "archive",
+    "label": "TIDLIGERE PROJEKTER",
+    "heading": ["Tidligere", "projekter."],
+    "caption": ["Vi har endnu ikke samlet et arkiv.", "Se i stedet de aktuelle projekter."]
+  },
+  "/contact": {
+    "title": "Kontakt om gratis hosting | LARPs.dk",
+    "description": "Har I et rollespil på vej og brug for hjemmesideplads? Fortæl os om projektet, så vi kan afklare mulighederne for gratis hosting.",
+    "image": "contact",
+    "label": "KONTAKT",
+    "heading": ["Fortæl om", "jeres rollespil."],
+    "caption": ["Har I brug for hjemmesideplads?", "Skriv til hosting@larps.dk"]
+  }
+}

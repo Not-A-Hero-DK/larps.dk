@@ -1,5 +1,10 @@
 <section class="wrap page-intro">
-  <h1>{{ 'site.hostingLabel' | tr }}</h1>
-  <p class="lede">{{ 'site.heroIntro' | tr }}</p>
-  <a class="btn btn-primary" routerLink="/" fragment="hosting">{{ 'site.how' | tr }}</a>
+  <p class="eyebrow">{{ 'site.hostingLabel' | tr }}</p>
+  <h1>{{ 'site.hostingTitle' | tr }}</h1>
+  <p class="lede">{{ 'site.hostingIntro' | tr }}</p>
+  <p class="lede">{{ 'site.hostingScope' | tr }}</p>
+  <div class="actions">
+    <a class="btn btn-primary" routerLink="/contact">{{ 'site.ask' | tr }}</a>
+    <a class="btn btn-outline" routerLink="/" fragment="hosting">{{ 'site.how' | tr }}</a>
+  </div>
 </section>

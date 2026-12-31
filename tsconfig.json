@@ -3,13 +3,12 @@
 {
   "compileOnSave": false,
   "compilerOptions": {
-    "baseUrl": "./src",
     "types": ["vitest/globals"],
     "paths": {
-      "@shared/*": ["app/shared/*"],
-      "@services/*": ["app/shared/services/*"],
-      "@components/*": ["app/shared/components/*"],
-      "@features/*": ["app/features/*"]
+      "@shared/*": ["./src/app/shared/*"],
+      "@services/*": ["./src/app/shared/services/*"],
+      "@components/*": ["./src/app/shared/components/*"],
+      "@features/*": ["./src/app/features/*"]
     },
     "strict": true,
     "alwaysStrict": true,

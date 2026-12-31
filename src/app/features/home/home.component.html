@@ -4,12 +4,44 @@
     <h1 id="home-title">{{ 'site.heroTitle' | tr }}</h1>
     <p class="lede">{{ 'site.heroIntro' | tr }}</p>
     <div class="actions">
-      <a class="btn btn-primary" routerLink="/venues">{{ 'venues.find' | tr }}</a>
-      <a class="btn btn-outline" routerLink="/contact">{{ 'site.ask' | tr }}</a>
+      <a class="btn btn-primary" routerLink="/contact">{{ 'site.ask' | tr }}</a>
+      <a class="btn btn-outline" routerLink="/venues">{{ 'venues.find' | tr }}</a>
     </div>
   </div>
   <div class="hero-art" aria-hidden="true">
     <img src="/trail.svg" alt="" width="620" height="460" fetchpriority="high" />
+  </div>
+</section>
+
+<section class="wrap section" id="hosting" aria-labelledby="hosting-title">
+  <p class="eyebrow">{{ 'site.hostingLabel' | tr }}</p>
+  <h2 id="hosting-title">{{ 'site.how' | tr }}</h2>
+  <ol class="steps">
+    @for (step of [1, 2, 3]; track step) {
+      <li>
+        <span aria-hidden="true">0{{ step }}</span>
+        <h3>{{ 'site.step' + step | tr }}</h3>
+        <p>{{ 'site.step' + step + 'Text' | tr }}</p>
+      </li>
+    }
+  </ol>
+  <div class="actions"><a class="btn btn-outline" routerLink="/about">{{ 'site.readHosting' | tr }}</a></div>
+</section>
+
+<section class="wrap section" id="projekter" aria-labelledby="projects-title">
+  <p class="eyebrow">{{ 'site.projectsLabel' | tr }}</p>
+  <h2 id="projects-title" class="section-title">{{ 'site.projectLead' | tr }}</h2>
+
+  <div class="feature">
+    <div class="feature-art" aria-hidden="true"><img src="/frejdig-mark.svg" width="600" height="360" alt="" /></div>
+    <div class="feature-content">
+      <p class="eyebrow">{{ 'site.featured' | tr }}</p>
+      <h3>Altid Frejdig</h3>
+      <p>{{ 'site.frejdig' | tr }}</p>
+      <a class="btn btn-outline" href="https://altidfrejdig.larps.dk/">
+        {{ 'site.visit' | tr }} <span aria-hidden="true">↗</span>
+      </a>
+    </div>
   </div>
 </section>
 
@@ -26,36 +58,6 @@
       <article><h3>{{ 'venues.capacityTitle' | tr }}</h3><p>{{ 'venues.capacityText' | tr }}</p></article>
     </div>
   </div>
-</section>
-<section class="wrap section" id="projekter" aria-labelledby="projects-title">
-  <p class="eyebrow">{{ 'site.projectsLabel' | tr }}</p>
-  <h2 id="projects-title" class="section-title">{{ 'site.projectLead' | tr }}</h2>
-  <p class="hosting-credit">{{ 'venues.hostingCredit' | tr }} <a href="https://notahero.dk/">Not A Hero</a>.</p>
-  <div class="feature">
-    <div class="feature-art" aria-hidden="true"><img src="/frejdig-mark.svg" width="600" height="360" alt="" /></div>
-    <div class="feature-content">
-      <p class="eyebrow">{{ 'site.featured' | tr }}</p>
-      <h3>Altid Frejdig</h3>
-      <p>{{ 'site.frejdig' | tr }}</p>
-      <a class="btn btn-outline" href="https://altidfrejdig.larps.dk/">
-        {{ 'site.visit' | tr }} <span aria-hidden="true">↗</span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<section class="wrap section" id="hosting" aria-labelledby="hosting-title">
-  <p class="eyebrow">{{ 'site.hostingLabel' | tr }}</p>
-  <h2 id="hosting-title">{{ 'site.how' | tr }}</h2>
-  <ol class="steps">
-    @for (step of [1, 2, 3]; track step) {
-      <li>
-        <span aria-hidden="true">0{{ step }}</span>
-        <h3>{{ 'site.step' + step | tr }}</h3>
-        <p>{{ 'site.step' + step + 'Text' | tr }}</p>
-      </li>
-    }
-  </ol>
 </section>
 
 <section class="wrap section" aria-labelledby="contact-title">

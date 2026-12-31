@@ -1,5 +1,8 @@
 <section class="wrap page-intro">
-  <h1>{{ 'site.projectsLabel' | tr }}</h1>
+  <h1>{{ 'site.currentProjects' | tr }}</h1>
   <p class="lede">{{ 'site.frejdig' | tr }}</p>
-  <a class="btn btn-primary" routerLink="/" fragment="projekter">{{ 'site.seeFrejdig' | tr }}</a>
+  <div class="actions">
+    <a class="btn btn-primary" href="https://altidfrejdig.larps.dk/">{{ 'site.seeFrejdig' | tr }} <span aria-hidden="true">↗</span></a>
+    <a class="btn btn-outline" routerLink="/previous-projects">{{ 'site.archive' | tr }}</a>
+  </div>
 </section>

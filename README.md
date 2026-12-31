@@ -6,7 +6,7 @@ a direct email contact in Danish and English.
 
 ## Development
 
-Use Node.js 24 and run:
+Use Node.js 24.15 or newer in the Node 24 LTS series (the CI and production container use Node 24), then run:
 
 ```sh
 npm ci
@@ -86,3 +86,32 @@ Run `npm run test:coverage` (includes the Node parser/API unit suite),
 `npm run lint` and `npm run build` before submitting changes.
 
 The map uses OpenStreetMap tiles with attribution and a simplified local Natural Earth 1:50m country outline (public domain) as a geographic fallback. Source: https://www.naturalearthdata.com/about/terms-of-use/.
+
+### Link previews
+
+The production Node server returns Open Graph, X/Twitter and canonical metadata
+directly in the initial HTML for each of the six public routes. Crawlers do
+not need to execute Angular or query the venue source. Each route has a
+separate 1200 × 630 PNG; the map illustration is decorative, not a depiction
+of actual venue locations. The public URLs have no language parameter (the
+language toggle is stored locally), so share previews use the site's default
+Danish language. Home-page fragments such as `/#hosting` necessarily share
+the home preview; share `/about` or `/current-projects` for their specific
+cards. The venue map, table and legend are views within the single `/venues`
+route and share its directory preview.
+
+To change preview text, edit `server/share-pages.json`. To regenerate the
+artwork and favicon assets, run `python scripts/generate-share-images.py` with Pillow, FreeType
+with WOFF2 support, and Inkscape installed; the generated PNGs are committed, so normal
+builds and the production container need no Python or artwork dependency.
+Run `npm run test:server` to validate response metadata, actual PNG dimensions,
+404 behavior and the unchanged venue API.
+
+### Brand identity
+
+The Nordic Slate palette lives in `src/_brand.scss`. Contrast-safe variants
+for text, controls and dark mode are defined in the theme. The approved
+Connected Stories emblem is kept as the exact vector in
+`public/larps-icon.svg`; its rounded Birch-backed variant is used for
+browser favicons, Apple touch icon and the social cards. The generator
+derives those assets from the source SVG and shared brand tokens.

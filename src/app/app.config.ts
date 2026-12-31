@@ -1,4 +1,4 @@
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withXhr } from '@angular/common/http';
 import {
   ApplicationConfig,
   inject,
@@ -9,6 +9,7 @@ import {
 import { provideRouter, Routes, withInMemoryScrolling } from '@angular/router';
 import { TranslatePipe } from '@shared/pipes';
 import { LocaleService } from '@shared/services';
+import sharePages from '../../server/share-pages.json';
 import {
   AboutComponent,
   ContactComponent,
@@ -19,13 +20,13 @@ import {
 } from './features';
 
 export const routes: Routes = [
-  { path: '', component: HomeComponent },
-  { path: 'venues', loadComponent: () => import('./features/venues/venues.component').then(module => module.VenuesComponent) },
-  { path: 'current-projects', component: CurrentProjectsComponent },
-  { path: 'previous-projects', component: PreviousProjectsComponent },
-  { path: 'about', component: AboutComponent },
-  { path: 'contact', component: ContactComponent },
-  { path: '**', component: NotFoundComponent },
+  { path: '', title: sharePages['/'].title, component: HomeComponent },
+  { path: 'venues', title: sharePages['/venues'].title, loadComponent: () => import('./features/venues/venues.component').then(module => module.VenuesComponent) },
+  { path: 'current-projects', title: sharePages['/current-projects'].title, component: CurrentProjectsComponent },
+  { path: 'previous-projects', title: sharePages['/previous-projects'].title, component: PreviousProjectsComponent },
+  { path: 'about', title: sharePages['/about'].title, component: AboutComponent },
+  { path: 'contact', title: sharePages['/contact'].title, component: ContactComponent },
+  { path: '**', title: 'Siden blev ikke fundet | LARPs.dk', component: NotFoundComponent },
 ];
 
 function initializeApp(localeService: LocaleService): Promise<void> {
@@ -37,7 +38,7 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideZonelessChangeDetection(),
     provideRouter(routes, withInMemoryScrolling({ anchorScrolling: 'enabled', scrollPositionRestoration: 'enabled' })),
-    provideHttpClient(),
+    provideHttpClient(withXhr()),
     provideAppInitializer(() => initializeApp(inject(LocaleService))),
     TranslatePipe,
   ],
