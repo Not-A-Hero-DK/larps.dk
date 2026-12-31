@@ -49,18 +49,110 @@ function links(value, sourceId) {
   }).map(x => x.startsWith('www.') ? 'https://' + x : x) ?? [];
 }
 
-function point(map) {
+const coordinate = /^(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)$/;
+function pair(lat, lng, approximate = false) {
+  if (!coordinate.test(lat + ',' + lng)) return null;
+  const point = { lat: Number(lat), lng: Number(lng), approximate };
+  return Number.isFinite(point.lat) && Number.isFinite(point.lng)
+    && Math.abs(point.lat) <= 90 && Math.abs(point.lng) <= 180 ? point : null;
+}
+
+function numericPoint(value, approximate = false) {
+  const match = value?.trim().match(coordinate);
+  return match ? pair(match[1], match[2], approximate) : null;
+}
+
+// A Google Maps data group (e.g. !4m14) counts the following raw tokens,
+// including nested groups. Inspect only direct children, not arbitrary
+// coordinate pairs elsewhere in the data (often a prior search or address).
+function siblings(tokens) {
+  const result = [];
+  for (let i = 0; i < tokens.length;) {
+    const match = tokens[i].match(/^(\d+)m(\d+)$/);
+    const length = match ? Number(match[2]) : 0;
+    if (!Number.isSafeInteger(length) || i + length >= tokens.length) return null;
+    result.push({ token: tokens[i], children: match ? tokens.slice(i + 1, i + length + 1) : null });
+    i += length + 1;
+  }
+  return result;
+}
+
+function placePoints(data) {
+  const roots = siblings(data.split('!').slice(1)) ?? [];
+  const points = [];
+  for (const root of roots) {
+    if (!/^4m\d+$/.test(root.token)) continue;
+    for (const record of siblings(root.children) ?? []) {
+      if (!/^3m\d+$/.test(record.token)) continue;
+      const fields = siblings(record.children) ?? [];
+      if (!fields.some(field => /^1s.+/.test(field.token))) continue;
+      for (const field of fields) {
+        if (field.token !== '8m2') continue;
+        const [lat, lng] = field.children;
+        if (lat.startsWith('3d') && lng.startsWith('4d')) {
+          const point = pair(lat.slice(2), lng.slice(2));
+          if (point) points.push(point);
+        }
+      }
+    }
+  }
+  return points;
+}
+
+function parameterPoints(params, names) {
+  const values = names.flatMap(name => params.getAll(name));
+  const points = values.map(value => numericPoint(value));
+  // Duplicate destination/query parameters are only safe when all values
+  // are numeric; differing numeric values are rejected by selectPoint.
+  return points.every(Boolean) ? points : [];
+}
+
+function mapPoints(map) {
   try {
     const url = new URL(map);
-    if (!/^(?:www\.)?google\.(?:com|dk)$/.test(url.hostname) && url.hostname !== 'maps.google.com') return null;
-    const value = decodeURIComponent(url.href);
-    const exact = value.match(/!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)/);
-    const center = value.match(/@(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/);
-    const coordinates = exact ?? center;
-    const lat = Number(coordinates?.[1]), lng = Number(coordinates?.[2]);
-    return coordinates && Number.isFinite(lat) && Number.isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180
-      ? { lat, lng, approximate: !exact } : null;
-  } catch { return null; }
+    if (!/^(?:www\.)?google\.(?:com|dk)$/.test(url.hostname) && url.hostname !== 'maps.google.com') return [];
+    const path = decodeURIComponent(url.pathname);
+    if (!/^\/maps(?:\/|$)/.test(path)) return [];
+    const params = url.searchParams;
+    if (/^\/maps\/dir(?:\/|$)/.test(path)) {
+      // Only a numeric explicit destination identifies the destination, never
+      // the origin, route viewport, or a separately supplied destination ID.
+      return params.has('destination_place_id') ? [] :
+        parameterPoints(params, ['destination']);
+    }
+    const place = path.match(/^\/maps\/place\/([^/]+)/);
+    const search = /^\/maps(?:\/search)?\/?$/.test(path);
+    if (!place && !search && !/^\/maps\/@/.test(path)) return [];
+    const exact = [];
+    if (place) {
+      const explicit = numericPoint(place[1]);
+      if (explicit) exact.push(explicit);
+      const data = path.match(/\/data=(!.*)$/);
+      if (data) {
+        const points = placePoints(data[1]);
+        exact.push(...points);
+        // Unknown/invalid place data with coordinates must not be relabelled
+        // as a viewport pin simply because an @ coordinate is also present.
+        if (!points.length && /!3d|!4d/.test(data[1])) return [];
+      }
+    }
+    if (search && !params.has('query_place_id') && !params.has('place_id') && !params.has('cid')) {
+      exact.push(...parameterPoints(params, ['q', 'query']));
+    }
+    if (exact.length) return exact;
+    // A map viewport is only approximate (and is not a route destination).
+    const viewport = path.match(/\/@(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)(?:,|\/|$)/);
+    const approximate = viewport ? pair(viewport[1], viewport[2], true) : null;
+    return approximate ? [approximate] : [];
+  } catch { return []; }
+}
+
+function selectPoint(mapLinks) {
+  const points = mapLinks.flatMap(mapPoints);
+  const exact = points.filter(point => !point.approximate);
+  const candidates = exact.length ? exact : points;
+  const first = candidates[0];
+  return first && candidates.every(point => point.lat === first.lat && point.lng === first.lng) ? first : null;
 }
 
 export function readDirectory(venueCsv, legendCsv, sourceId = '') {
@@ -79,7 +171,7 @@ export function readDirectory(venueCsv, legendCsv, sourceId = '') {
     const venue = Object.fromEntries(fields.flatMap((name, col) => name ? [[name, publicText(row[col], sourceId)]] : []));
     venue.region = regions.find(region => normal(region) === normal(venue.region)) ?? venue.region;
     const mapLinks = links(venue.maps, sourceId);
-    const coordinates = mapLinks.map(point).find(Boolean) ?? null;
+    const coordinates = selectPoint(mapLinks);
     const linkFields = Object.fromEntries(['website', 'maps', 'media', 'links'].map(key => [key, links(venue[key], sourceId)]));
     const linkNotes = Object.fromEntries(Object.keys(linkFields).map(key => [key, linkFields[key].length ? '' : venue[key]]));
     for (const key of Object.keys(linkFields)) delete venue[key];
