@@ -146,6 +146,7 @@ h3 { font-size: 1.55rem; }
 .feature-content h2, .feature-content h3 { font-size: clamp(2rem, 4vw, 3.2rem); }
 .project-card { color: inherit; text-decoration: none; }
 .project-card:hover .project-visit { text-decoration: underline; text-underline-offset: .2em; }
+.external-icon { display: inline-block; width: 14px; height: 14px; flex: none; }
 .project-card .project-visit { display: inline-flex; gap: .4em; align-items: center; margin-top: 20px; font-weight: 700; color: var(--accent-ink); }
 .project-list { display: grid; gap: 20px; margin-block: 28px 4px; }
 .callout larp-hosting-email { min-width: 0; display: block; }
