@@ -7,6 +7,10 @@ import { renderShareHtml, resolveSharePage } from './share.mjs';
 
 const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.geojson': 'application/geo+json; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.ico': 'image/x-icon', '.woff2': 'font/woff2' };
 
+// Keep historical root-level icon URLs usable for old pages and implicit favicon requests.
+const legacyBrandIcons = new Set(['/larps-icon.svg', '/favicon.svg', '/favicon.ico', '/apple-touch-icon.png']);
+const brandPath = '/assets/brand/connected-stories-v1';
+
 export function createAppServer({
   root = resolve(process.env.STATIC_ROOT ?? 'dist'),
   loadVenues = createVenueLoader({ id: process.env.VENUE_SHEET_ID, demo: process.env.VENUE_DEMO === '1' }),
@@ -27,7 +31,8 @@ export function createAppServer({
     }
     if (path.startsWith('/api/')) return send(404, mime['.json'], '{}');
     try {
-      let file = resolve(root, '.' + decodeURIComponent(path));
+      const assetPath = legacyBrandIcons.has(path) ? brandPath + path : path;
+      let file = resolve(root, '.' + decodeURIComponent(assetPath));
       if (file !== root && !file.startsWith(root + sep)) return send(404, 'text/plain', 'Not found');
       if (!(await stat(file).catch(() => null))?.isFile()) {
         if (extname(file) || path.startsWith('/assets/') || path.startsWith('/fonts/')) return send(404, 'text/plain', 'Not found');
