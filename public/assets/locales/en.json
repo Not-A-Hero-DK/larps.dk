@@ -67,7 +67,7 @@
     "loading": "Loading venues…",
     "error": "We couldn't load the venue directory. Please try again later.",
     "retry": "Try again",
-    "sourceNote": "Always check a venue's current capacity and accessibility before booking. 'Not specified' doesn't mean no or zero.",
+    "sourceNote": "Always check a venue's current capacity and accessibility before booking. 'Not specified' doesn't mean no or 0.",
     "filters": "Filters",
     "search": "Search the directory",
     "searchPlaceholder": "Name, place or details",
@@ -126,7 +126,12 @@
       "notes": "Other notes",
       "media": "Links to photos/videos",
       "links": "Other links"
-    }
+    },
+    "suggestCorrection": "Suggest a correction",
+    "correctionSubject": "Correction to venue",
+    "correctionIntro": "Hello LARPs.dk,\n\nI would like to suggest a correction to the following venue:",
+    "correctionPrompt": "What needs correcting, and what is the correct information?",
+    "shortLink": "Link"
   },
   "projects": {
     "altidFrejdigDescription": "is a historical larp about everyday life, relationships and moral choices in a small village in central Jutland during the German occupation of Denmark, 1940–45."

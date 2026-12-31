@@ -67,7 +67,7 @@
     "loading": "Henter spillesteder…",
     "error": "Vi kunne ikke hente oversigten over spillesteder. Prøv igen senere.",
     "retry": "Prøv igen",
-    "sourceNote": "Tjek altid stedets aktuelle kapacitet og adgangsforhold, før I booker. 'Ikke oplyst' betyder ikke, at svaret er nej eller nul.",
+    "sourceNote": "Tjek altid stedets aktuelle kapacitet og adgangsforhold, før I booker. 'Ikke oplyst' betyder ikke, at svaret er nej eller 0.",
     "filters": "Filtre",
     "search": "Søg i oversigten",
     "searchPlaceholder": "Navn, sted eller oplysninger",
@@ -89,7 +89,7 @@
     "selectHint": "Vælg et sted, så viser vi oplysningerne her.",
     "approximate": "Placeringen på kortet er omtrentlig.",
     "unknown": "Ikke oplyst",
-    "extraBeds": "Ekstra overnatningsmuligheder",
+    "extraBeds": "Ekstra overnatnings­muligheder",
     "outdoor": "Udeareal (m²)",
     "food": "Mad og køkken",
     "cleaning": "Rengøring",
@@ -126,7 +126,12 @@
       "notes": "Andre noter",
       "media": "Links til billeder/video",
       "links": "Andre links"
-    }
+    },
+    "suggestCorrection": "Foreslå en rettelse",
+    "correctionSubject": "Rettelse til spillested",
+    "correctionIntro": "Hej LARPs.dk,\n\nJeg vil gerne foreslå en rettelse til følgende spillested:",
+    "correctionPrompt": "Hvad skal rettes, og hvad er de korrekte oplysninger?",
+    "shortLink": "Link"
   },
   "projects": {
     "altidFrejdigDescription": "er et historisk LARP om hverdagsliv, relationer og moralske valg i en lille midtjysk landsby under den tyske besættelse 1940–45."
