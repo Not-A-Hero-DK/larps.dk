@@ -8,7 +8,7 @@ const meta = (attribute, name, content) => `<meta ${attribute}="${name}" content
 
 export function resolveSharePage(path) {
   const canonicalPath = path.replace(/\/+$/, '') || '/';
-  const route = canonicalPath === '/index.html' ? '/' : canonicalPath;
+  const route = canonicalPath === '/index.html' ? '/' : ['/current-projects', '/previous-projects'].includes(canonicalPath) ? '/projects' : canonicalPath;
   const page = Object.hasOwn(pages, route) ? pages[route] : undefined;
   return { page, route };
 }
@@ -20,7 +20,7 @@ export function renderShareHtml(html, path) {
   const tags = [meta('name', 'description', description)];
   if (page) {
     const url = origin + route;
-    const image = `${origin}/assets/share/${page.image}.png`;
+    const image = `${origin}/assets/share/${page.image}.png?v=2`;
     const alt = `LARPs.dk: ${page.heading.join(' ')} ${page.caption.join(' ')}.`;
     tags.push(
       `<link rel="canonical" href="${url}">`,

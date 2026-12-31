@@ -36,9 +36,8 @@ export interface VenueFilters {
   region: string;
   beds: string;
   type: string;
-  access: string;
 }
-export const emptyFilters: VenueFilters = { query: '', region: '', beds: '', type: '', access: '' };
+export const emptyFilters: VenueFilters = { query: '', region: '', beds: '', type: '' };
 const normalize = (value: string) => value.trim().toLocaleLowerCase('da-DK');
 function matchesRegion(region: string, filter: string): boolean {
   const value = normalize(region);
@@ -57,8 +56,6 @@ export function filterVenues(venues: readonly Venue[], filters: VenueFilters): V
     return (!query || searchable.some(value => value.includes(query)))
       && matchesRegion(venue.region, filters.region)
       && (!filters.type || normalize(venue.type) === normalize(filters.type))
-      && (!filters.beds || (beds !== null && beds >= Number(filters.beds)))
-      && (filters.access !== 'wheelchair' || /^ja\b/i.test(venue.accessibility.trim()))
-      && (filters.access !== 'outdoor' || (!!venue.outdoor.trim() && venue.outdoor.trim() !== '0'));
+      && (!filters.beds || (beds !== null && beds >= Number(filters.beds)));
   });
 }

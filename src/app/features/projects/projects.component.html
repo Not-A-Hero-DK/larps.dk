@@ -1,0 +1,9 @@
+<section class="wrap page-intro">
+  <h1>{{ 'site.projectsLabel' | tr }}</h1>
+  <p class="lede">{{ 'site.projectsIntro' | tr }}</p>
+  <div class="project-list">
+    @for (project of projects; track project.website) {
+      <larp-project-card [project]="project" />
+    }
+  </div>
+</section>

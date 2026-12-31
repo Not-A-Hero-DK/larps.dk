@@ -14,8 +14,8 @@ describe('venue filters', () => {
     const jland = { ...base, region: 'Sønderjylland' };
     expect(filterVenues([jland, unknown], { ...emptyFilters, region: '@jutland' })).toEqual([jland]);
   });
-  it('distinguishes a reported yes from conflicting access notes and treats an unspecified outdoor size as reported', () => {
-    expect(filterVenues([base, unknown], { ...emptyFilters, access: 'wheelchair' })).toEqual([base]);
-    expect(filterVenues([base], { ...emptyFilters, access: 'outdoor' })).toEqual([base]);
+  it('preserves searchable outdoor and accessibility details without a dedicated filter', () => {
+    expect(filterVenues([base, unknown], { ...emptyFilters, query: 'Ellers ja' })).toEqual([unknown]);
+    expect(filterVenues([base], { ...emptyFilters })[0].outdoor).toBe('?');
   });
 });

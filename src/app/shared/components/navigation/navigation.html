@@ -3,14 +3,15 @@
   <div class="wrap nav-row">
     <a class="wordmark" routerLink="/" (click)="closeMobileMenu()"><img class="wordmark-emblem" src="/assets/brand/connected-stories-v1/larps-icon.svg" alt="" width="40" height="40" /> LARPs.dk</a>
     <nav id="primary-nav" [class.is-open]="isMobileMenuOpen()" [attr.aria-label]="'site.nav' | tr">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ paths: 'exact', queryParams: 'ignored', matrixParams: 'ignored', fragment: 'ignored' }" ariaCurrentWhenActive="page" (click)="closeMobileMenu()">{{ 'nav.home' | tr }}</a>
       <a routerLink="/about" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeMobileMenu()">{{ 'site.hostingLabel' | tr }}</a>
-      <a routerLink="/current-projects" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeMobileMenu()">{{ 'site.projectsLabel' | tr }}</a>
+      <a routerLink="/projects" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeMobileMenu()">{{ 'site.projectsLabel' | tr }}</a>
       <a routerLink="/venues" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeMobileMenu()">{{ 'venues.nav' | tr }}</a>
       <a routerLink="/contact" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeMobileMenu()">{{ 'site.contactLabel' | tr }}</a>
     </nav>
     <div class="nav-tools">
-      <button type="button" class="nav-control" (click)="toggleLocale()" [attr.aria-label]="isDanish() ? 'DA / EN: Switch to English' : 'DA / EN: Skift til dansk'">
-        <span [class.selected]="isDanish()">DA</span><span aria-hidden="true"> / </span><span [class.selected]="!isDanish()">EN</span>
+      <button type="button" class="nav-control locale-control" (click)="toggleLocale()" [attr.aria-label]="isDanish() ? 'Skift til engelsk / Switch to English' : 'Switch to Danish / Skift til dansk'" [attr.title]="isDanish() ? 'Skift til engelsk / Switch to English' : 'Switch to Danish / Skift til dansk'">
+        <img [src]="isDanish() ? '/assets/flags/denmark.png' : '/assets/flags/england.png'" alt="" />
       </button>
       <button type="button" class="nav-control theme-control" (click)="toggleTheme()" [attr.aria-label]="'site.theme' | tr" [attr.aria-pressed]="isDark()">
         <span aria-hidden="true">{{ isDark() ? '☾' : '☼' }}</span>

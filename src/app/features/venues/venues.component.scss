@@ -8,9 +8,10 @@
 .venue-panel h2 { font-size: 1.65rem; }
 .venue-panel h3 { margin-top: 16px; }
 .venue-panel p { margin-block: 6px; }
-.filters { display:grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap:12px; margin-block:16px; }
+.filters { display:grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap:12px; margin-block:16px; }
 .filters label { display:grid; gap:6px; font-size:.88rem; font-weight:700; min-width:0; }
-.filters input, .filters select { min-height:44px; width:100%; min-width:0; padding: 6px 9px; background:var(--paper); color:var(--ink); border:1px solid var(--line); border-radius:4px; font:inherit; }
+.filters input, .filters select { min-height:44px; width:100%; min-width:0; padding-block: 6px; background-color:var(--paper); color:var(--ink); border:1px solid var(--line); border-radius:4px; font:inherit; }
+.filters input { padding-inline: var(--control-padding); }
 .filter-summary { grid-column:1/-1; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; }
 .directory-grid { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); align-items:start; gap:16px; }
 .directory-grid.has-map { grid-template-areas:"map details" "results details"; }

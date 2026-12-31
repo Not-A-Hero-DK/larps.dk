@@ -51,11 +51,6 @@
           <option value="">{{ 'venues.allTypes' | tr }}</option>
           @for (category of categories(); track category) { <option [value]="category">{{ category }}</option> }
         </select></label>
-        <label>{{ 'venues.accessFilter' | tr }}<select [ngModel]="filters().access" (ngModelChange)="filter('access',$event)">
-          <option value="">{{ 'venues.all' | tr }}</option>
-          <option value="wheelchair">{{ 'venues.wheelchairYes' | tr }}</option>
-          <option value="outdoor">{{ 'venues.outdoorYes' | tr }}</option>
-        </select></label>
         <div class="filter-summary">
           <p role="status">{{ filtered().length }} / {{ data.venues.length }} {{ 'venues.results' | tr }}</p>
           <button type="button" class="btn btn-outline" (click)="clear()">{{ 'venues.clear' | tr }}</button>
@@ -65,7 +60,7 @@
         <div class="directory-grid" [class.has-map]="mode()==='map'">
           @if (mode()==='map') {
           <section class="venue-panel map-panel">
-              <h2>{{ 'venues.mapHeading' | tr }}</h2>
+              <h2>{{ 'venues.map' | tr }}</h2>
               <p class="map-note">{{ 'venues.choosePin' | tr }}</p>
               <larp-venue-map [venues]="filtered()" [selected]="selectedId()" (selectedVenue)="selectVenue($event)" />
               @if (unmappedCount()) { <p class="map-note">{{ unmappedCount() }} {{ 'venues.unmapped' | tr }}</p> }
@@ -100,7 +95,7 @@
                 @for (key of linkFields; track key) {
                   <dt>{{ 'venues.' + key | tr }}</dt>
                   <dd>
-                    @for (link of venue.linkFields[key]; track $index) { <a [href]="link" target="_blank" rel="noopener noreferrer">{{ link }} ↗</a> }
+                    @for (link of venue.linkFields[key]; track $index) { <a [href]="link" target="_blank" rel="noopener noreferrer">{{ link }} <svg class="external-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4H4a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h7a1 1 0 0 0 1-1v-2M9 3h4v4M13 3 7 9"/></svg></a> }
                     @empty { {{ venue.linkNotes[key] || ('venues.unknown' | tr) }} }
                   </dd>
                 }

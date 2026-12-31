@@ -13,17 +13,17 @@ import sharePages from '../../server/share-pages.json';
 import {
   AboutComponent,
   ContactComponent,
-  CurrentProjectsComponent,
+  ProjectsComponent,
   HomeComponent,
   NotFoundComponent,
-  PreviousProjectsComponent,
 } from './features';
 
 export const routes: Routes = [
   { path: '', title: sharePages['/'].title, component: HomeComponent },
   { path: 'venues', title: sharePages['/venues'].title, loadComponent: () => import('./features/venues/venues.component').then(module => module.VenuesComponent) },
-  { path: 'current-projects', title: sharePages['/current-projects'].title, component: CurrentProjectsComponent },
-  { path: 'previous-projects', title: sharePages['/previous-projects'].title, component: PreviousProjectsComponent },
+  { path: 'projects', title: sharePages['/projects'].title, component: ProjectsComponent },
+  { path: 'current-projects', redirectTo: 'projects', pathMatch: 'full' },
+  { path: 'previous-projects', redirectTo: 'projects', pathMatch: 'full' },
   { path: 'about', title: sharePages['/about'].title, component: AboutComponent },
   { path: 'contact', title: sharePages['/contact'].title, component: ContactComponent },
   { path: '**', title: 'Siden blev ikke fundet | LARPs.dk', component: NotFoundComponent },
