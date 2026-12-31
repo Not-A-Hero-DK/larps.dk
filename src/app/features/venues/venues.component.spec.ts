@@ -11,7 +11,7 @@ const data: VenueDirectory = {
   legend: [{ label: 'Sengepladser', description: 'Beds only' }],
   venues: [{
     id: '1', name: 'Fictional hall', region: 'Fyn og øer', place:'Fictional town', beds:'40', extraBeds:'?', type:'Hall',
-    outdoor:'?', previousLarps:'', food:'Kitchen', cleaning:'', accessibility:'Delvist', notes:'', listed:'',
+    outdoor:'?', previousLarps:'', food:'Kitchen', cleaning:'', accessibility:'Delvist', notes:'', listed:'Source marker',
     coordinates:null, linkFields:{ website:[], maps:[], media:[], links:[] }, linkNotes:{ website:'Not listed online', maps:'', media:'', links:'' },
   }],
 };
@@ -30,6 +30,10 @@ describe('venue directory', () => {
     expect(component.loading()).toBe(false);
     component.selectVenue('1');
     expect(component.selected()?.food).toBe('Kitchen');
+    // Keep source metadata in the directory, but omit it from the public details.
+    expect(component.selected()?.listed).toBe('Source marker');
+    expect(component.detailFields).not.toContain('listed');
+    expect(component.linkFields).toEqual(['website', 'maps', 'media', 'links']);
     component.filter('query','unmatchable');
     expect(component.filtered()).toEqual([]);
     expect(component.selected()).toBeNull();
