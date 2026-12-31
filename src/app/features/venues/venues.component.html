@@ -24,9 +24,8 @@
     @if (mode() === 'legend') {
       <section class="venue-panel">
         <h2>{{ 'venues.legend' | tr }}</h2>
-        <p>{{ 'venues.sourceLanguage' | tr }}</p>
-        <dl class="venue-definitions">
-          @for (item of data.legend; track $index) { <dt>{{ item.label }}</dt><dd>{{ item.description }}</dd> }
+        <dl class="venue-definitions legend-definitions">
+          @for (item of data.legend; track $index) { <dt>{{ legendLabel(item.label) }}</dt><dd>{{ item.description }}</dd> }
         </dl>
         <h3>{{ 'venues.region' | tr }}</h3>
         <ul class="legend-list">@for (region of data.regions; track region) { <li>{{ region }}</li> }</ul>
@@ -67,13 +66,19 @@
           } @else {
           <section class="venue-panel directory-results">
               <div class="table-scroll" tabindex="0" role="region" [attr.aria-label]="'venues.resultsHeading' | tr">
-                <table>
-                  <thead><tr>@for (field of ['name','region','beds','type','accessibility']; track field) { <th scope="col">{{ 'venues.' + field | tr }}</th> }</tr></thead>
-                  <tbody>@for (venue of filtered(); track venue.id) {
-                    <tr [class.selected-row]="selectedId()===venue.id">
-                      <td><button type="button" class="venue-name" [attr.aria-pressed]="selectedId()===venue.id" (click)="selectVenue(venue.id)">{{ venue.name }}</button></td>
-                      <td>{{ venue.region || ('venues.unknown' | tr) }}</td><td>{{ venue.beds || ('venues.unknown' | tr) }}</td>
-                      <td>{{ venue.type || ('venues.unknown' | tr) }}</td><td>{{ venue.accessibility || ('venues.unknown' | tr) }}</td>
+                <table role="table">
+                  <colgroup><col class="name-col"><col class="region-col"><col class="beds-col"><col class="type-col"><col class="access-col"></colgroup>
+                  <thead role="rowgroup"><tr role="row">
+                    @for (field of tableFields; track field) {
+                      <th scope="col" role="columnheader" [attr.aria-label]="'venues.' + field | tr" [class.compact-heading]="field === 'beds' || field === 'accessibility'">{{ 'venues.' + (field === 'beds' || field === 'accessibility' ? field + 'Header' : field) | tr }}</th>
+                    }
+                  </tr></thead>
+                  <tbody role="rowgroup">@for (venue of filtered(); track venue.id) {
+                    <tr role="row" [class.selected-row]="selectedId()===venue.id">
+                      <td role="cell"><button type="button" class="venue-name" [attr.aria-pressed]="selectedId()===venue.id" (click)="selectVenue(venue.id)">{{ venue.name }}</button></td>
+                      @for (field of tableDetailFields; track field) {
+                        <td role="cell"><span class="mobile-cell-label" aria-hidden="true">{{ 'venues.' + field | tr }}</span>{{ venue[field] || ('venues.unknown' | tr) }}</td>
+                      }
                     </tr>
                   }</tbody>
                 </table>
@@ -120,6 +125,6 @@
         <div class="venue-panel notice"><p>{{ 'venues.empty' | tr }}</p><button type="button" class="btn btn-outline" (click)="clear()">{{ 'venues.clear' | tr }}</button></div>
       }
     }
-    <p class="source-note">{{ 'venues.sourceLanguage' | tr }} {{ 'venues.sourceNote' | tr }}</p>
+    <p class="source-note">{{ 'venues.sourceNote' | tr }}</p>
   }
 </section>

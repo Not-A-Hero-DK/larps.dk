@@ -3,8 +3,9 @@ import { ChangeDetectionStrategy, Component, computed, DestroyRef, inject, signa
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { TranslatePipe } from '@shared/pipes';
+import { LocaleService } from '@shared/services';
 import { VenueMap } from './venue-map';
-import { emptyFilters, filterVenues, VenueDirectory, VenueFilters } from './venue.types';
+import { emptyFilters, filterVenues, VenueDirectory, VenueFilters, formatLegendLabel } from './venue.types';
 
 @Component({
   selector: 'larp-venues',
@@ -16,6 +17,7 @@ import { emptyFilters, filterVenues, VenueDirectory, VenueFilters } from './venu
 export class VenuesComponent {
   private readonly http = inject(HttpClient);
   private readonly destroy = inject(DestroyRef);
+  private readonly locale = inject(LocaleService);
   readonly directory = signal<VenueDirectory | null>(null);
   readonly loading = signal(false);
   readonly failed = signal(false);
@@ -28,6 +30,8 @@ export class VenuesComponent {
   readonly regions = computed(() => [...new Set([...(this.directory()?.regions ?? []), ...(this.directory()?.venues ?? []).map(venue => venue.region)])].filter(Boolean));
   readonly categories = computed(() => [...new Set([...(this.directory()?.categories ?? []), ...(this.directory()?.venues ?? []).map(venue => venue.type)])].filter(Boolean));
   readonly unmappedCount = computed(() => this.filtered().filter(venue => !venue.coordinates).length);
+  readonly tableDetailFields = ['region', 'beds', 'type', 'accessibility'] as const;
+  readonly tableFields = ['name', ...this.tableDetailFields] as const;
   readonly detailFields = ['beds', 'extraBeds', 'type', 'outdoor', 'food', 'cleaning', 'accessibility', 'previousLarps', 'notes'] as const;
   readonly linkFields = ['website', 'maps', 'media', 'links'] as const;
   constructor() { this.load(); }
@@ -42,6 +46,9 @@ export class VenuesComponent {
   public filter<K extends keyof VenueFilters>(key: K, value: VenueFilters[K]) {
     this.filters.update(filters => ({ ...filters, [key]: value }));
     if (!this.selected()) this.selectedId.set(null);
+  }
+  public legendLabel(label: string): string {
+    return formatLegendLabel(label, key => this.locale.translate(key));
   }
   public clear() { this.filters.set({ ...emptyFilters }); }
   public selectVenue(id: string) { this.selectedId.set(id); }

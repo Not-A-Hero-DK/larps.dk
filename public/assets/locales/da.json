@@ -67,7 +67,6 @@
     "loading": "Henter spillesteder…",
     "error": "Vi kunne ikke hente oversigten over spillesteder. Prøv igen senere.",
     "retry": "Prøv igen",
-    "sourceLanguage": "Oplysningerne kommer fra fællesskabets regneark og vises på originalsproget.",
     "sourceNote": "Tjek altid stedets aktuelle kapacitet og adgangsforhold, før I booker. 'Ikke oplyst' betyder ikke, at svaret er nej eller nul.",
     "filters": "Filtre",
     "search": "Søg i oversigten",
@@ -107,7 +106,27 @@
     "resetMap": "Nulstil kort",
     "mapUnavailable": "Det detaljerede kort er ikke tilgængeligt lige nu. I kan stadig se stedernes placering og bruge listen.",
     "allJutland": "Hele Jylland",
-    "allZealand": "Hele Sjælland"
+    "allZealand": "Hele Sjælland",
+    "bedsHeader": "Senge\npladser",
+    "accessibilityHeader": "Kørestols\nadgang",
+    "legendLabels": {
+      "name": "Navn",
+      "website": "Hjemmeside",
+      "region": "Geografi",
+      "place": "Placering",
+      "maps": "Google Maps-link",
+      "beds": "Antal overnattende",
+      "extraBeds": "Ekstra overnattende",
+      "type": "Opdeling",
+      "outdoor": "Udendørs areal (m²)",
+      "previousLarps": "Scenarier der tidligere er kørt her",
+      "food": "Mad/køkken",
+      "cleaning": "Rengøring",
+      "accessibility": "Kørestolsvenlig?",
+      "notes": "Andre noter",
+      "media": "Links til billeder/video",
+      "links": "Andre links"
+    }
   },
   "projects": {
     "altidFrejdigDescription": "er et historisk LARP om hverdagsliv, relationer og moralske valg i en lille midtjysk landsby under den tyske besættelse 1940–45."
