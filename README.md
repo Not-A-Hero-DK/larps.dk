@@ -6,7 +6,7 @@ a direct email contact in Danish and English.
 
 ## Development
 
-Use Node.js 24 and run:
+Use Node.js 24.15 or newer in the Node 24 LTS series (the CI and production container use Node 24), then run:
 
 ```sh
 npm ci
