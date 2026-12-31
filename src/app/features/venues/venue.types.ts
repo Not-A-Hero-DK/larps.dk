@@ -59,3 +59,36 @@ export function filterVenues(venues: readonly Venue[], filters: VenueFilters): V
       && (!filters.beds || (beds !== null && beds >= Number(filters.beds)));
   });
 }
+
+// The source remains untouched. Normalize only the displayed labels, including known
+// terms for the selected UI language; preserve unrecognized source labels.
+const legendLabelKeys: Readonly<Record<string, string>> = {
+  'navn': 'name',
+  'hjemmeside': 'website',
+  'geografi': 'region',
+  'placering': 'place',
+  'google maps link': 'maps',
+  'antal overnattende': 'beds',
+  'ekstra overnattende': 'extraBeds',
+  'opdeling': 'type',
+  'udendørs areal (m2)': 'outdoor',
+  'udendørs areal': 'outdoor',
+  'scenarier tidligere kørt her': 'previousLarps',
+  'mad/køkken': 'food',
+  'rengøring': 'cleaning',
+  'kørestolsvenlig?': 'accessibility',
+  'andre noter': 'notes',
+  'links til billeder/video': 'media',
+  'andre links': 'links',
+};
+
+export function formatLegendLabel(label: string, translate: (key: string) => string): string {
+  const clean = label.trim().replace(/\.+$/, '');
+  const sourceKey = normalize(clean);
+  if (Object.hasOwn(legendLabelKeys, sourceKey)) {
+    const key = 'venues.legendLabels.' + legendLabelKeys[sourceKey];
+    const value = translate(key);
+    if (value !== key) return value;
+  }
+  return clean.charAt(0).toLocaleUpperCase('da-DK') + clean.slice(1);
+}

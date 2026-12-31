@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { emptyFilters, filterVenues, Venue } from './venue.types';
+import { emptyFilters, filterVenues, formatLegendLabel, Venue } from './venue.types';
 
 const base: Venue = {
   id: 'one', name: 'Example hall', region: 'Fyn og øer', place: 'Test place', beds: '80', extraBeds: '?',
@@ -17,5 +17,19 @@ describe('venue filters', () => {
   it('preserves searchable outdoor and accessibility details without a dedicated filter', () => {
     expect(filterVenues([base, unknown], { ...emptyFilters, query: 'Ellers ja' })).toEqual([unknown]);
     expect(filterVenues([base], { ...emptyFilters })[0].outdoor).toBe('?');
+  });
+});
+
+describe('legend presentation', () => {
+  it('localizes known sheet labels without changing their source values', () => {
+    const source = 'scenarier tidligere kørt her.';
+    const key = 'venues.legendLabels.previousLarps';
+    expect(formatLegendLabel(source, value => value === key ? 'Scenarier der tidligere er kørt her' : value))
+      .toBe('Scenarier der tidligere er kørt her');
+    expect(formatLegendLabel(source, value => value === key ? 'Larps previously held here' : value))
+      .toBe('Larps previously held here');
+    expect(source).toBe('scenarier tidligere kørt her.');
+    expect(formatLegendLabel('  andre noter.  ', value => value)).toBe('Andre noter');
+    expect(formatLegendLabel('nyt felt?', value => value)).toBe('Nyt felt?');
   });
 });

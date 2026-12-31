@@ -67,7 +67,6 @@
     "loading": "Loading venues…",
     "error": "We couldn't load the venue directory. Please try again later.",
     "retry": "Try again",
-    "sourceLanguage": "Information comes from the community spreadsheet and is shown in its original language.",
     "sourceNote": "Always check a venue's current capacity and accessibility before booking. 'Not specified' doesn't mean no or zero.",
     "filters": "Filters",
     "search": "Search the directory",
@@ -107,7 +106,27 @@
     "resetMap": "Reset map",
     "mapUnavailable": "The detailed map is unavailable right now. You can still see the venues' locations and use the list.",
     "allJutland": "All Jutland",
-    "allZealand": "All Zealand"
+    "allZealand": "All Zealand",
+    "bedsHeader": "Beds",
+    "accessibilityHeader": "Wheelchair\naccess",
+    "legendLabels": {
+      "name": "Name",
+      "website": "Website",
+      "region": "Geography",
+      "place": "Location",
+      "maps": "Google Maps link",
+      "beds": "Number of overnight guests",
+      "extraBeds": "Additional overnight guests",
+      "type": "Category",
+      "outdoor": "Outdoor area (m²)",
+      "previousLarps": "Larps previously held here",
+      "food": "Food/kitchen",
+      "cleaning": "Cleaning",
+      "accessibility": "Wheelchair accessible?",
+      "notes": "Other notes",
+      "media": "Links to photos/videos",
+      "links": "Other links"
+    }
   },
   "projects": {
     "altidFrejdigDescription": "is a historical larp about everyday life, relationships and moral choices in a small village in central Jutland during the German occupation of Denmark, 1940–45."
