@@ -28,7 +28,7 @@ export class VenuesComponent {
   readonly regions = computed(() => [...new Set([...(this.directory()?.regions ?? []), ...(this.directory()?.venues ?? []).map(venue => venue.region)])].filter(Boolean));
   readonly categories = computed(() => [...new Set([...(this.directory()?.categories ?? []), ...(this.directory()?.venues ?? []).map(venue => venue.type)])].filter(Boolean));
   readonly unmappedCount = computed(() => this.filtered().filter(venue => !venue.coordinates).length);
-  readonly detailFields = ['beds', 'extraBeds', 'type', 'outdoor', 'food', 'cleaning', 'accessibility', 'previousLarps', 'notes', 'listed'] as const;
+  readonly detailFields = ['beds', 'extraBeds', 'type', 'outdoor', 'food', 'cleaning', 'accessibility', 'previousLarps', 'notes'] as const;
   readonly linkFields = ['website', 'maps', 'media', 'links'] as const;
   constructor() { this.load(); }
   public load() {

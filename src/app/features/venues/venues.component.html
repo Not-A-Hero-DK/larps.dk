@@ -32,7 +32,6 @@
         <ul class="legend-list">@for (region of data.regions; track region) { <li>{{ region }}</li> }</ul>
         <h3>{{ 'venues.type' | tr }}</h3>
         <ul class="legend-list">@for (category of data.categories; track category) { <li>{{ category }}</li> }</ul>
-        <p>{{ 'venues.private' | tr }}</p>
       </section>
     } @else {
       <section class="venue-panel filters" [attr.aria-label]="'venues.filters' | tr">
@@ -99,7 +98,6 @@
                     @empty { {{ venue.linkNotes[key] || ('venues.unknown' | tr) }} }
                   </dd>
                 }
-                <dt>{{ 'venues.personalContact' | tr }}</dt><dd>{{ 'venues.private' | tr }}</dd>
               </dl>
             } @else { <h2>{{ 'venues.selected' | tr }}</h2><p>{{ 'venues.selectHint' | tr }}</p> }
           </aside>
