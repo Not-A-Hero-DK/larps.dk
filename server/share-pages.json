@@ -9,11 +9,11 @@
   },
   "/venues": {
     "title": "Find spillesteder til rollespil | LARPs.dk",
-    "description": "Find steder til jeres næste rollespil i Danmark og Norden. Brug kortet eller tabellen til at se sengepladser, udearealer og adgangsforhold.",
+    "description": "Find steder til jeres næste rollespil. Brug kortet eller tabellen til at se sengepladser, udearealer og adgangsforhold.",
     "image": "venues",
     "label": "FIND ET STED AT SPILLE",
     "heading": ["Find et sted til", "jeres rollespil"],
-    "caption": ["Spillesteder i Danmark og Norden", "Kort, sengepladser og adgang"]
+    "caption": ["Spillesteder", "Kort, sengepladser og adgang"]
   },
   "/about": {
     "title": "Gratis hosting til rollespil | LARPs.dk",

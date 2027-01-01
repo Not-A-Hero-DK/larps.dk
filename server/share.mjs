@@ -20,7 +20,7 @@ export function renderShareHtml(html, path) {
   const tags = [meta('name', 'description', description)];
   if (page) {
     const url = origin + route;
-    const image = `${origin}/assets/share/${page.image}.png?v=2`;
+    const image = `${origin}/assets/share/${page.image}.png?v=${route === '/venues' ? 3 : 2}`;
     const alt = `LARPs.dk: ${page.heading.join(' ')} ${page.caption.join(' ')}.`;
     tags.push(
       `<link rel="canonical" href="${url}">`,

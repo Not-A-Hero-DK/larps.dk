@@ -5,6 +5,7 @@ import { FormsModule } from '@angular/forms';
 import { TranslatePipe } from '@shared/pipes';
 import { LocaleService } from '@shared/services';
 import { VenueMap } from './venue-map';
+import { venueDisplayLabel, venueSourceLanguage } from './venue-labels';
 import { emptyFilters, filterVenues, VenueDirectory, VenueFilters, formatLegendLabel, correctionMailto, readableVenueLink } from './venue.types';
 
 @Component({
@@ -89,6 +90,10 @@ export class VenuesComponent {
   public filter<K extends keyof VenueFilters>(key: K, value: VenueFilters[K]) {
     this.filters.update(filters => ({ ...filters, [key]: value }));
     if (!this.selected()) this.clearSelection();
+  }
+  readonly sourceLanguage = venueSourceLanguage;
+  public displayLabel(field: string, value: string): string {
+    return venueDisplayLabel(field, value, key => this.locale.translate(key));
   }
   public legendLabel(label: string): string {
     return formatLegendLabel(label, key => this.locale.translate(key));

@@ -48,8 +48,12 @@ test('every public route returns direct crawler-ready metadata and its own PNG',
     assert.equal((html.match(/<meta name="description"/g) ?? []).length, 1);
     assert.ok(html.includes(`<link rel="canonical" href="https://larps.dk${route}">`));
     assert.ok(html.includes('<larp-root>'));
+    if (route === '/venues') {
+      assert.doesNotMatch(html, /Danmark og Norden/);
+      assert.doesNotMatch(pages[route].caption.join(' '), /Danmark og Norden/);
+    }
     const image = meta(html, 'property', 'og:image');
-    assert.equal(image, 'https://larps.dk/assets/share/' + pages[route].image + '.png?v=2');
+    assert.equal(image, 'https://larps.dk/assets/share/' + pages[route].image + '.png?v=' + (route === '/venues' ? 3 : 2));
     assert.equal(meta(html, 'name', 'twitter:image'), image);
     images.add(image);
     const asset = await get(new URL(image).pathname);
