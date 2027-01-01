@@ -1,6 +1,6 @@
 import pages from './share-pages.json' with { type: 'json' };
 
-const origin = 'https://larps.dk';
+export const origin = 'https://larps.dk';
 const escape = value => String(value).replace(/[&<>"']/g, char => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 })[char]);
@@ -49,4 +49,17 @@ export function renderShareHtml(html, path) {
     .replace(/<title>[^<]*<\/title>/i, () => `<title>${escape(title)}</title>`)
     .replace(/<meta\b[^>]*\bname\s*=\s*(?:"description"|'description'|description)[^>]*>/i, '')
     .replace(/<\/head>/i, () => `  ${tags.join('\n  ')}\n</head>`);
+}
+
+// Generate discovery from the same declared canonical routes as share metadata.
+// Do not invent lastmod values, aliases, locale URLs, or per-venue paths.
+export function renderSitemap() {
+  const urls = Object.keys(pages).map(route => `  <url><loc>${escape(origin + route)}</loc></url>`);
+  return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls.join('\n') + '\n</urlset>\n';
+}
+
+// Cloudflare prepends its managed crawler policy to an origin robots.txt.
+// Only advertise discovery here; do not broaden existing crawler permissions.
+export function renderRobots() {
+  return `Sitemap: ${origin}/sitemap.xml\n`;
 }
