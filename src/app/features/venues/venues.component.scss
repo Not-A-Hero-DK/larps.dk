@@ -32,6 +32,9 @@
 .venue-definitions a span { min-width:0; overflow-wrap:anywhere; }
 .correction-link { display:inline-flex; align-items:center; gap:6px; min-height:44px; color:var(--accent-ink); font-size:.9rem; text-decoration:underline; text-underline-offset:.2em; }
 .details { scroll-margin-top:16px; }
+.details-heading { scroll-margin-top:6rem; }
+.details-heading:focus { outline:3px solid var(--focus); outline-offset:4px; }
+.return-selection { margin-block:8px; max-width:100%; }
 .table-scroll { overflow-y:auto; max-height:640px; container-type:inline-size; }
 table { border-collapse:collapse; width:100%; table-layout:fixed; font-size:.9rem; }
 .name-col { width:26%; }

@@ -95,7 +95,17 @@ export class VenueMap implements OnDestroy {
       this.pins.set(venue.id, pin);
       pin.getElement()?.classList.toggle('selected', venue.id === selected);
       pin.getElement()?.setAttribute('aria-label', venue.name);
+      pin.getElement()?.setAttribute('data-venue-id', venue.id);
+      pin.getElement()?.setAttribute('data-venue-source', 'pin');
       pin.getElement()?.setAttribute('aria-pressed', String(venue.id === selected));
+      // Leaflet's DivIcon marker is a focusable role=button, not a native button.
+      // Make both expected keyboard activation keys work without also panning the map.
+      pin.getElement()?.addEventListener('keydown', event => {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        event.preventDefault();
+        event.stopPropagation();
+        this.selectedVenue.emit(venue.id);
+      });
     }
     this.reset();
   }
