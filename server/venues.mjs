@@ -3,10 +3,24 @@ const freshFor = 60_000;
 const maxSnapshotAge = 5 * 60_000;
 
 class TemporarySourceError extends Error {}
-const fields = ['name', 'website', 'region', 'place', 'maps', 'beds', 'extraBeds', 'type', 'outdoor', 'previousLarps', null, 'food', 'cleaning', 'accessibility', 'notes', 'media', 'links', 'listed'];
-const headers = ['navn', 'hjemmeside', 'geografi', 'placering', 'google maps link', 'antal overnattende', 'ekstra overnattende', 'opdeling', 'udendørs areal (m2)', 'scenarier tidligere kørt her.', 'personer, der kender lokationen.', 'mad/køkken', 'rengøring', 'kørestolsvenlig?', 'andre noter.', 'links til billeder/video', 'andre links', 'tilføjet til hjemmeside'];
+const fields = ['name', 'website', 'region', 'place', 'maps', 'beds', 'extraBeds', 'type', 'outdoor', 'previousLarps', null, 'food', 'cleaning', 'accessibility', 'notes', 'media', 'links'];
+const headers = ['navn', 'hjemmeside', 'geografi', 'placering', 'google maps link', 'antal overnattende', 'ekstra overnattende', 'opdeling', 'udendørs areal (m2)', 'scenarier tidligere kørt her.', 'personer, der kender lokationen.', 'mad/køkken', 'rengøring', 'kørestolsvenlig?', 'andre noter.', 'links til billeder/video', 'andre links'];
 const tidy = (value) => String(value ?? '').trim();
 const normal = (value) => tidy(value).toLocaleLowerCase('da-DK');
+// Only these known labels lost a trailing period. Keep the private column's
+// expected position mandatory so a shifted schema can never publish its data.
+const headerAliases = new Map([
+  [9, 'scenarier tidligere kørt her'],
+  [10, 'personer, der kender lokationen'],
+  [14, 'andre noter'],
+]);
+
+function validVenueHeader(header) {
+  if (!headers.every((name, i) => normal(header[i]) === name || normal(header[i]) === headerAliases.get(i))) return false;
+  const legacy = normal(header[headers.length]);
+  return (!legacy || legacy === 'tilføjet til hjemmeside') &&
+    header.slice(headers.length + 1).every(value => !tidy(value));
+}
 
 // Google Sheets CSV uses quotes, doubled quotes and can contain literal line breaks in cells.
 export function parseCsv(value) {
@@ -65,7 +79,7 @@ function point(map) {
 
 export function readDirectory(venueCsv, legendCsv, sourceId = '') {
   const [header = [], ...rows] = parseCsv(venueCsv);
-  if (!headers.every((name, i) => normal(header[i]) === name)) throw new Error('Unexpected venue schema');
+  if (!validVenueHeader(header)) throw new Error('Unexpected venue schema');
   const legendRows = parseCsv(legendCsv);
   if (normal(legendRows[0]?.[1]) !== 'beskrivelse' || normal(legendRows[0]?.[3]) !== 'geografi' || normal(legendRows[0]?.[4]) !== 'opdeling') throw new Error('Unexpected legend schema');
   const regions = legendRows.slice(1).map(row => publicText(row[3], sourceId)).filter(Boolean);
@@ -83,7 +97,8 @@ export function readDirectory(venueCsv, legendCsv, sourceId = '') {
     const linkFields = Object.fromEntries(['website', 'maps', 'media', 'links'].map(key => [key, links(venue[key], sourceId)]));
     const linkNotes = Object.fromEntries(Object.keys(linkFields).map(key => [key, linkFields[key].length ? '' : venue[key]]));
     for (const key of Object.keys(linkFields)) delete venue[key];
-    return [{ ...venue, id: String(i + 1), coordinates, linkFields, linkNotes }];
+    // Retain the DTO key for compatibility without exposing obsolete source metadata.
+    return [{ ...venue, listed: '', id: String(i + 1), coordinates, linkFields, linkNotes }];
   });
   return { venues, regions, categories, legend };
 }
