@@ -1,6 +1,6 @@
 import pages from './share-pages.json' with { type: 'json' };
 
-export const origin = 'https://larps.dk';
+const origin = 'https://larps.dk';
 const escape = value => String(value).replace(/[&<>"']/g, char => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 })[char]);
