@@ -81,6 +81,31 @@ describe('venue directory', () => {
     expect(component.selected()).toBeNull(); // a reused row id must not silently change the open details.
     http.verify();
   });
+  it('clears selection when a stale snapshot has a new or unknown identity', () => {
+    const { component, http } = setup();
+    const second = { ...data.venues[0], id: '2', name: 'Another venue' };
+    const snapshot = { ...data, venues: [data.venues[0], second] };
+    http.expectOne('/api/venues').flush(snapshot);
+    component.selectVenue('1');
+    component.load();
+    const reordered = { ...snapshot, stale: true, fetchedAt: '2027-01-01T10:01:00Z',
+      venues: [{ ...second, id: '1' }, { ...data.venues[0], id: '2' }] };
+    http.expectOne('/api/venues').flush(reordered);
+    expect(component.selected()).toBeNull();
+    component.selectVenue('1');
+    component.load();
+    http.expectOne('/api/venues').flush({ ...reordered, venues: snapshot.venues });
+    expect(component.selected()).toBeNull(); // Even a reused timestamp may not change the selected row identity.
+    component.selectVenue('1');
+    component.load();
+    http.expectOne('/api/venues').flush({ ...snapshot, stale: true, fetchedAt: null });
+    expect(component.selected()).toBeNull();
+    component.selectVenue('1');
+    component.load();
+    http.expectOne('/api/venues').flush({ ...snapshot, stale: true, fetchedAt: null });
+    expect(component.selected()).toBeNull(); // Missing timestamps cannot establish the same snapshot.
+    http.verify();
+  });
   it('clears selection on a fresh snapshot with a reused row ID or removed venue', () => {
     const { component, http } = setup();
     http.expectOne('/api/venues').flush(data);

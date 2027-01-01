@@ -53,8 +53,15 @@ export class VenuesComponent {
     this.loading.set(true); this.failed.set(false);
     this.http.get<VenueDirectory>('/api/venues').pipe(takeUntilDestroyed(this.destroy)).subscribe({
       next: data => {
-        // IDs currently follow source row order. Do not select a different venue after a fresh snapshot is reordered.
-        if (!data.stale) this.selectedId.set(null);
+        // IDs follow source row order. Retain a selected venue only when the server
+        // serves the same identified stale snapshot, never a later stale/fresh one.
+        const previous = this.directory();
+        const selected = this.selected();
+        const next = data.venues.find(venue => venue.id === this.selectedId());
+        const sameSnapshot = data.stale && previous?.fetchedAt && Number.isFinite(Date.parse(previous.fetchedAt))
+          && previous.fetchedAt === data.fetchedAt;
+        if (!sameSnapshot || !selected || !next || selected.name !== next.name
+          || selected.region !== next.region || selected.place !== next.place) this.selectedId.set(null);
         this.directory.set(data);
         if (!this.selected()) this.selectedId.set(null);
         this.loading.set(false);
