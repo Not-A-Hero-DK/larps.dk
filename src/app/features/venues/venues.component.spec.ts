@@ -4,7 +4,7 @@ import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { describe, expect, it } from 'vitest';
 import { LocaleService } from '@shared/services';
-import { VenuesComponent } from './venues.component';
+import { focusRetryIfLost, focusSelectionOrigin, VenuesComponent } from './venues.component';
 import { VenueDirectory } from './venue.types';
 
 const data: VenueDirectory = {
@@ -118,6 +118,41 @@ describe('venue directory', () => {
     http.expectOne('/api/venues').flush({ ...data, venues: [] });
     expect(component.selectedId()).toBeNull();
     expect(component.filtered()).toEqual([]);
+    http.verify();
+  });
+  it('returns keyboard focus to the actual selection origin, or the current view when removed', () => {
+    const origin = document.createElement('button');
+    const fallback = document.createElement('button');
+    document.body.append(origin, fallback);
+    try {
+      fallback.focus();
+      focusSelectionOrigin(origin, fallback);
+      expect(document.activeElement).toBe(origin);
+      origin.remove();
+      focusSelectionOrigin(origin, fallback);
+      expect(document.activeElement).toBe(fallback);
+    } finally { origin.remove(); fallback.remove(); }
+  });
+  it('restores a replacement retry control only when focus was lost', () => {
+    const retry = document.createElement('button');
+    const other = document.createElement('button');
+    document.body.append(retry, other);
+    try {
+      other.focus();
+      focusRetryIfLost(retry);
+      expect(document.activeElement).toBe(other);
+      other.remove();
+      focusRetryIfLost(retry);
+      expect(document.activeElement).toBe(retry);
+    } finally { retry.remove(); other.remove(); }
+  });
+  it('does not select a venue outside the filtered directory', () => {
+    const { component, http } = setup();
+    http.expectOne('/api/venues').flush(data);
+    component.filter('query', 'unmatchable');
+    component.selectVenue('1');
+    expect(component.selectedId()).toBeNull();
+    expect(component.selected()).toBeNull();
     http.verify();
   });
   it('reports an outage and retries without inserting demo data', () => {

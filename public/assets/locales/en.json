@@ -87,6 +87,7 @@
     "name": "Venue",
     "accessibility": "Wheelchair access",
     "selected": "About the venue",
+    "returnToSelection": "Back to the results",
     "selectHint": "Choose a venue to see its details here.",
     "approximate": "The map location is approximate.",
     "unknown": "Not specified",

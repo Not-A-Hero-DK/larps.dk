@@ -87,6 +87,7 @@
     "name": "Sted",
     "accessibility": "Kørestolsadgang",
     "selected": "Om stedet",
+    "returnToSelection": "Tilbage til oversigten",
     "selectHint": "Vælg et sted, så viser vi oplysningerne her.",
     "approximate": "Placeringen på kortet er omtrentlig.",
     "unknown": "Ikke oplyst",
