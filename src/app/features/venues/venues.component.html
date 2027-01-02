@@ -4,6 +4,7 @@
       <p class="eyebrow">{{ 'venues.community' | tr }}</p>
       <h1 id="venues-title">{{ 'venues.title' | tr }}</h1>
       <p class="directory-intro">{{ 'venues.intro' | tr }}</p>
+      <p class="directory-intro">{{ 'venues.originalText' | tr }}</p>
     </div>
     <div #viewSwitch class="view-switch" role="group" [attr.aria-label]="'venues.view' | tr">
       @for (view of views; track view) {
@@ -33,12 +34,12 @@
       <section class="venue-panel">
         <h2>{{ 'venues.legend' | tr }}</h2>
         <dl class="venue-definitions legend-definitions">
-          @for (item of data.legend; track $index) { <dt>{{ legendLabel(item.label) }}</dt><dd>{{ item.description }}</dd> }
+          @for (item of data.legend; track $index) { <dt>{{ legendLabel(item.label) }}</dt><dd lang="da">{{ item.description }}</dd> }
         </dl>
         <h3>{{ 'venues.region' | tr }}</h3>
-        <ul class="legend-list">@for (region of data.regions; track region) { <li>{{ region }}</li> }</ul>
+        <ul class="legend-list">@for (region of data.regions; track region) { <li [attr.lang]="sourceLanguage(region)">{{ displayLabel('region', region) }}</li> }</ul>
         <h3>{{ 'venues.type' | tr }}</h3>
-        <ul class="legend-list">@for (category of data.categories; track category) { <li>{{ category }}</li> }</ul>
+        <ul class="legend-list">@for (category of data.categories; track category) { <li [attr.lang]="sourceLanguage(category)">{{ displayLabel('type', category) }}</li> }</ul>
       </section>
     } @else {
       <section class="venue-panel filters" [attr.aria-label]="'venues.filters' | tr">
@@ -47,7 +48,7 @@
           <option value="">{{ 'venues.allRegions' | tr }}</option>
           <option value="@jutland">{{ 'venues.allJutland' | tr }}</option>
           <option value="@zealand">{{ 'venues.allZealand' | tr }}</option>
-          @for (region of regions(); track region) { <option [value]="region">{{ region }}</option> }
+          @for (region of regions(); track region) { <option [value]="region" [attr.lang]="sourceLanguage(region)">{{ displayLabel('region', region) }}</option> }
         </select></label>
         <label>{{ 'venues.minBeds' | tr }}<select [ngModel]="filters().beds" (ngModelChange)="filter('beds',$event)">
           <option value="">{{ 'venues.all' | tr }}</option>
@@ -55,7 +56,7 @@
         </select></label>
         <label>{{ 'venues.type' | tr }}<select [ngModel]="filters().type" (ngModelChange)="filter('type',$event)">
           <option value="">{{ 'venues.allTypes' | tr }}</option>
-          @for (category of categories(); track category) { <option [value]="category">{{ category }}</option> }
+          @for (category of categories(); track category) { <option [value]="category" [attr.lang]="sourceLanguage(category)">{{ displayLabel('type', category) }}</option> }
         </select></label>
         <div class="filter-summary">
           <p role="status">{{ filtered().length }} / {{ data.venues.length }} {{ 'venues.results' | tr }}</p>
@@ -85,7 +86,7 @@
                     <tr role="row" [class.selected-row]="selectedId()===venue.id">
                       <td role="cell"><button type="button" class="venue-name" [attr.data-venue-id]="venue.id" data-venue-source="table" [attr.aria-pressed]="selectedId()===venue.id" (click)="selectVenue(venue.id, 'table')">{{ venue.name }}</button></td>
                       @for (field of tableDetailFields; track field) {
-                        <td role="cell"><span class="mobile-cell-label" aria-hidden="true">{{ 'venues.' + field | tr }}</span>{{ venue[field] || ('venues.unknown' | tr) }}</td>
+                        <td role="cell"><span class="mobile-cell-label" aria-hidden="true">{{ 'venues.' + field | tr }}</span><span [attr.lang]="sourceLanguage(venue[field])">{{ displayLabel(field, venue[field]) }}</span></td>
                       }
                     </tr>
                   }</tbody>
@@ -95,7 +96,7 @@
           }
           <aside class="venue-panel details" [attr.aria-label]="'venues.selected' | tr">
             @if (selected(); as venue) {
-              <p class="eyebrow">{{ venue.region || ('venues.unknown' | tr) }}</p>
+              <p class="eyebrow">{{ displayLabel('region', venue.region) }}</p>
               <h2 #detailsHeading class="details-heading" tabindex="-1">{{ venue.name }}</h2>
               <button type="button" class="btn btn-outline return-selection" (click)="returnToSelection()">{{ 'venues.returnToSelection' | tr }}</button>
               <p>{{ venue.place || ('venues.unknown' | tr) }}</p>
@@ -103,7 +104,7 @@
               <dl class="venue-definitions">
                 @for (key of detailFields; track key) {
                   <dt>{{ 'venues.' + key | tr }}</dt>
-                  <dd>{{ venue[key] || ('venues.unknown' | tr) }}</dd>
+                  <dd [attr.lang]="sourceLanguage(venue[key])">{{ displayLabel(key, venue[key]) }}</dd>
                 }
                 @for (key of linkFields; track key) {
                   <dt>{{ 'venues.' + key | tr }}</dt>
@@ -111,7 +112,7 @@
                     @for (link of venue.linkFields[key]; track $index) {
                       <a [href]="link" target="_blank" rel="noopener noreferrer" [attr.title]="link" [attr.aria-label]="('venues.' + key | tr) + ': ' + linkLabel(key, link, $index, $count) + ' (' + ('site.newTab' | tr) + ')'"><span>{{ linkLabel(key, link, $index, $count) }}</span> <svg class="external-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4H4a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h7a1 1 0 0 0 1-1v-2M9 3h4v4M13 3 7 9"/></svg></a>
                     }
-                    @empty { {{ venue.linkNotes[key] || ('venues.unknown' | tr) }} }
+                    @empty { <span [attr.lang]="sourceLanguage(venue.linkNotes[key])">{{ venue.linkNotes[key] || ('venues.unknown' | tr) }}</span> }
                   </dd>
                 }
               </dl>
@@ -125,8 +126,8 @@
                 @for (venue of filtered(); track venue.id) {
                   <li><button type="button" [attr.data-venue-id]="venue.id" data-venue-source="list" [attr.aria-pressed]="selectedId()===venue.id" (click)="selectVenue(venue.id, 'list')">
                     <strong>{{ venue.name }}</strong>
-                    <span>{{ venue.region || ('venues.unknown' | tr) }} · {{ venue.beds || ('venues.unknown' | tr) }} {{ 'venues.beds' | tr }}</span>
-                    @if (venue.type) { <small>{{ venue.type }}</small> }
+                    <span>{{ displayLabel('region', venue.region) }} · {{ venue.beds || ('venues.unknown' | tr) }} {{ 'venues.beds' | tr }}</span>
+                    @if (venue.type) { <small [attr.lang]="sourceLanguage(venue.type)">{{ displayLabel('type', venue.type) }}</small> }
                   </button></li>
                 }
               </ul>

@@ -1,3 +1,5 @@
+/// <reference types="vite/client" />
+import venueTemplate from './venues.component.html?raw';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { signal } from '@angular/core';
@@ -24,6 +26,37 @@ function setup() {
   return { component, http: TestBed.inject(HttpTestingController), locale: TestBed.inject(LocaleService) };
 }
 describe('venue directory', () => {
+  it('marks reviewed Danish accessibility source text in both table and detail, not other values', () => {
+    TestBed.configureTestingModule({providers: [provideHttpClient(), provideHttpClientTesting(), {
+      provide: LocaleService, useValue: {translate: (key:string) => key === 'venues.accessLabels.partial' ? 'Partially' : key, isDanish: signal(false)},
+    }]});
+    TestBed.overrideComponent(VenuesComponent, { set: {
+      template: venueTemplate,
+      templateUrl: undefined, styleUrl: undefined,
+    }});
+    const fixture = TestBed.createComponent(VenuesComponent);
+    const component = fixture.componentInstance;
+    component.mode.set('table');
+    const http = TestBed.inject(HttpTestingController);
+    const known = 'Nej. Mangler kørestolsvenligt toilet. Ellers ja.';
+    http.expectOne('/api/venues').flush({...data, venues: [
+      {...data.venues[0], accessibility: known},
+      {...data.venues[0], id:'2', accessibility:'An original unverified language'},
+      {...data.venues[0], id:'3', accessibility:'Delvist'},
+    ]});
+    component.selectVenue('1');
+    fixture.detectChanges();
+    const root: HTMLElement = fixture.nativeElement;
+    const cells = [...root.querySelectorAll('tbody tr td:last-child span:not(.mobile-cell-label)')];
+    expect(cells[0].textContent).toBe(known);
+    expect(cells[0].getAttribute('lang')).toBe('da');
+    expect(cells[1].getAttribute('lang')).toBeNull();
+    expect(cells[2].textContent).toBe('Partially');
+    expect(cells[2].getAttribute('lang')).toBeNull();
+    const detail = [...root.querySelectorAll('.details dd')].find(el => el.textContent === known);
+    expect(detail?.getAttribute('lang')).toBe('da');
+    http.verify();
+  });
   it('loads the same-origin directory, selects a row, filters it out, resets, and reads the legend', () => {
     const { component, http } = setup();
     expect(component.loading()).toBe(true);
