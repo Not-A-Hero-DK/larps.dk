@@ -37,6 +37,9 @@ jobs:
       - name: Build application
         run: npm run build
 
+      - name: Verify generated static pages
+        run: LARPS_TEST_BUILT=1 node --test server/share.node-test.mjs
+
   # Lint Job
   lint:
     name: 🔍 Lint
