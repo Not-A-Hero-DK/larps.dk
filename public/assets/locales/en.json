@@ -64,6 +64,7 @@
     "legend": "Guide",
     "demo": "Preview with fictional examples only. These places are not part of the live directory.",
     "stale": "We couldn't refresh the directory just now. You're seeing the most recently fetched information.",
+    "lastFetched": "Last updated:",
     "loading": "Loading venues…",
     "error": "We couldn't load the venue directory. Please try again later.",
     "retry": "Try again",

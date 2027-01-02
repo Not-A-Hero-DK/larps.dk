@@ -64,6 +64,7 @@
     "legend": "Forklaring",
     "demo": "Forhåndsvisning med opdigtede eksempler. Stederne er ikke en del af den rigtige oversigt.",
     "stale": "Vi kunne ikke opdatere oversigten lige nu. Du ser den senest hentede version.",
+    "lastFetched": "Senest opdateret:",
     "loading": "Henter spillesteder…",
     "error": "Vi kunne ikke hente oversigten over spillesteder. Prøv igen senere.",
     "retry": "Prøv igen",

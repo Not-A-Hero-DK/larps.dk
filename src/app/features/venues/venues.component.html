@@ -13,7 +13,15 @@
     </div>
   </header>
   @if (directory()?.demo) { <p class="notice" role="status">{{ 'venues.demo' | tr }}</p> }
-  @if (directory()?.stale) { <div class="notice" role="status">{{ 'venues.stale' | tr }} <button type="button" class="btn btn-outline" (click)="load()">{{ 'venues.retry' | tr }}</button></div> }
+  @if (directory()?.stale) {
+    <div class="notice" role="status">
+      <p>{{ 'venues.stale' | tr }}</p>
+      @if (lastFetched()) {
+        <p>{{ 'venues.lastFetched' | tr }} <time [attr.datetime]="directory()?.fetchedAt">{{ lastFetched() }}</time></p>
+      }
+      <button type="button" class="btn btn-outline" [disabled]="loading()" (click)="load()">{{ 'venues.retry' | tr }}</button>
+    </div>
+  }
   @if (loading()) { <p class="notice" role="status">{{ 'venues.loading' | tr }}</p> }
   @if (failed()) {
     <div class="notice" role="alert"><p>{{ 'venues.error' | tr }}</p>

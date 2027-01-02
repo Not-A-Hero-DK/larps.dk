@@ -29,6 +29,13 @@ export class VenuesComponent {
   readonly selected = computed(() => this.filtered().find(venue => venue.id === this.selectedId()) ?? null);
   readonly regions = computed(() => [...new Set([...(this.directory()?.regions ?? []), ...(this.directory()?.venues ?? []).map(venue => venue.region)])].filter(Boolean));
   readonly categories = computed(() => [...new Set([...(this.directory()?.categories ?? []), ...(this.directory()?.venues ?? []).map(venue => venue.type)])].filter(Boolean));
+  readonly lastFetched = computed(() => {
+    const fetchedAt = this.directory()?.fetchedAt;
+    if (!fetchedAt || !Number.isFinite(Date.parse(fetchedAt))) return '';
+    return new Intl.DateTimeFormat(this.locale.isDanish() ? 'da-DK' : 'en-GB', {
+      year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', timeZoneName: 'short',
+    }).format(new Date(fetchedAt));
+  });
   readonly unmappedCount = computed(() => this.filtered().filter(venue => !venue.coordinates).length);
   readonly correctionLink = computed(() => {
     const venue = this.selected();
@@ -45,8 +52,28 @@ export class VenuesComponent {
     if (this.loading()) return;
     this.loading.set(true); this.failed.set(false);
     this.http.get<VenueDirectory>('/api/venues').pipe(takeUntilDestroyed(this.destroy)).subscribe({
-      next: data => { this.directory.set(data); this.loading.set(false); },
-      error: () => { this.loading.set(false); this.failed.set(true); },
+      next: data => {
+        // IDs follow source row order. Retain a selected venue only when the server
+        // serves the same identified stale snapshot, never a later stale/fresh one.
+        const previous = this.directory();
+        const selected = this.selected();
+        const next = data.venues.find(venue => venue.id === this.selectedId());
+        const sameSnapshot = data.stale && previous?.fetchedAt && Number.isFinite(Date.parse(previous.fetchedAt))
+          && previous.fetchedAt === data.fetchedAt;
+        if (!sameSnapshot || !selected || !next || selected.name !== next.name
+          || selected.region !== next.region || selected.place !== next.place) this.selectedId.set(null);
+        this.directory.set(data);
+        if (!this.selected()) this.selectedId.set(null);
+        this.loading.set(false);
+      },
+      error: () => {
+        // Only a successful API response may authorize a stale snapshot. A failed
+        // refresh cannot keep showing data after the server stopped serving it.
+        this.directory.set(null);
+        this.selectedId.set(null);
+        this.loading.set(false);
+        this.failed.set(true);
+      },
     });
   }
   public filter<K extends keyof VenueFilters>(key: K, value: VenueFilters[K]) {
