@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
-import { cp, mkdtemp, readFile, rm } from 'node:fs/promises';
+import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createAppServer } from './index.mjs';
@@ -10,7 +10,13 @@ let root, server, origin;
 
 before(async () => {
   root = await mkdtemp(join(tmpdir(), 'larps-share-'));
-  await cp('src/index.html', join(root, 'index.html'));
+  const shell = await readFile('src/index.html', 'utf8');
+  await writeFile(join(root, 'index.csr.html'), shell);
+  for (const route of ['/', '/about', '/projects', '/contact']) {
+    const dir = join(root, route);
+    await mkdir(dir, { recursive: true });
+    await writeFile(join(dir, 'index.html'), shell.replace('<larp-root></larp-root>', '<larp-root><h1>Prerender ' + route + '</h1></larp-root>'));
+  }
   await cp('public', root, { recursive: true });
   server = createAppServer({ root, loadVenues: async () => ({ venues: [] }) });
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
@@ -48,8 +54,9 @@ test('every public route returns direct crawler-ready metadata and its own PNG',
     assert.equal((html.match(/<meta name="description"/g) ?? []).length, 1);
     assert.ok(html.includes(`<link rel="canonical" href="https://larps.dk${route}">`));
     assert.ok(html.includes('<larp-root>'));
+    if (route !== '/venues') assert.ok(html.includes('<h1>Prerender ' + route + '</h1>'));
     if (route === '/venues') {
-      assert.doesNotMatch(html, /Danmark og Norden/);
+      assert.doesNotMatch(html, /Danmark og Norden|<h1>Prerender/);
       assert.doesNotMatch(pages[route].caption.join(' '), /Danmark og Norden/);
     }
     const image = meta(html, 'property', 'og:image');
@@ -92,6 +99,10 @@ test('old project URLs redirect to the canonical shareable projects page', async
     assert.equal(meta(await current.text(), 'property', 'og:url'), 'https://larps.dk/projects');
   }
   assert.equal((await get('/assets/share/archive.png')).status, 404);
+  const internal = await get('/about/index.html?from=old', { redirect: 'manual' });
+  assert.equal(internal.status, 308);
+  assert.equal(internal.headers.get('location'), '/about?from=old');
+  assert.equal((await get('/index.csr.html')).status, 404);
 });
 
 test('unknown pages are 404 and noindex; static assets and venue API keep their behavior', async () => {
@@ -101,6 +112,7 @@ test('unknown pages are 404 and noindex; static assets and venue API keep their 
   assert.equal(meta(html, 'name', 'robots'), 'noindex');
   assert.equal(meta(html, 'property', 'og:image'), undefined);
   assert.ok(html.includes('<larp-root>'));
+  assert.doesNotMatch(html, /<h1>Prerender/);
   const api = await get('/api/venues');
   assert.equal(api.status, 200);
   assert.equal(api.headers.get('cache-control'), 'no-store');
@@ -165,3 +177,40 @@ test('the approved brand icons are available to browser tabs and home-screen boo
     assert.deepEqual(await legacy.arrayBuffer(), await current.arrayBuffer());
   }
 });
+
+
+// The Build job runs this against real Angular output, not the small fixture above.
+if (process.env.LARPS_TEST_BUILT === '1') {
+  test('built static pages contain Danish route content; venue and unknown pages stay client-only', async () => {
+    let calls = 0;
+    const built = createAppServer({ loadVenues: async () => { calls++; return { venues: [] }; } });
+    await new Promise(resolve => built.listen(0, '127.0.0.1', resolve));
+    const local = 'http://127.0.0.1:' + built.address().port;
+    try {
+      const expected = {
+        '/': 'Få jeres rollespil på nettet',
+        '/about': 'Gratis hjemmesideplads til rollespil',
+        '/projects': 'Projekter',
+        '/contact': 'Fortæl os om jeres rollespil',
+      };
+      for (const [route, heading] of Object.entries(expected)) {
+        const response = await fetch(local + route);
+        assert.equal(response.status, 200);
+        const html = await response.text();
+        assert.match(html, /<html lang="da"/);
+        assert.ok(html.includes('>' + heading + '</h1>'));
+        assert.equal((html.match(/<meta name="description"/g) ?? []).length, 1);
+        assert.equal(meta(html, 'property', 'og:url'), 'https://larps.dk' + route);
+      }
+      for (const [route, status] of [['/venues', 200], ['/not-a-page', 404]]) {
+        const response = await fetch(local + route);
+        assert.equal(response.status, status);
+        const html = await response.text();
+        assert.doesNotMatch(html, /<h1(?: |>|\n)/);
+        if (status === 404) assert.equal(meta(html, 'name', 'robots'), 'noindex');
+        else assert.equal(meta(html, 'property', 'og:url'), 'https://larps.dk/venues');
+      }
+      assert.equal(calls, 0);
+    } finally { await new Promise(resolve => built.close(resolve)); }
+  });
+}
