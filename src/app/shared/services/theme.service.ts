@@ -1,10 +1,13 @@
-import { effect, Injectable, signal } from '@angular/core';
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
+import { effect, inject, Injectable, PLATFORM_ID, signal } from '@angular/core';
 
 @Injectable({ providedIn: 'root' })
 export class ThemeService {
   public isDark = signal<boolean>(true);
 
   constructor() {
+    if (!isPlatformBrowser(inject(PLATFORM_ID))) return;
+    const document = inject(DOCUMENT);
     const isDarkModeEnabled = localStorage.getItem('isDarkTheme');
     if (isDarkModeEnabled === 'false') {
       this.isDark.set(false);
