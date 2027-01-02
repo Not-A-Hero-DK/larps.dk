@@ -10,12 +10,16 @@ const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
 // Keep historical root-level icon URLs usable for old pages and implicit favicon requests.
 const legacyBrandIcons = new Set(['/larps-icon.svg', '/favicon.svg', '/favicon.ico', '/apple-touch-icon.png']);
 const brandPath = '/assets/brand/connected-stories-v1';
+// Keep the dynamic directory client-only: its data must never be embedded at build time.
+const staticPages = new Set(['/', '/about', '/projects', '/contact']);
 
 export function createAppServer({
   root = resolve(process.env.STATIC_ROOT ?? 'dist'),
   loadVenues = createVenueLoader({ id: process.env.VENUE_SHEET_ID, demo: process.env.VENUE_DEMO === '1' }),
 } = {}) {
   const index = resolve(root, 'index.html');
+  const clientShell = resolve(root, 'index.csr.html');
+  const generatedHtml = new Set([clientShell, ...Array.from(staticPages, route => resolve(root, '.' + route, 'index.html'))]);
   return createServer(async (req, res) => {
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
@@ -38,17 +42,28 @@ export function createAppServer({
     }
     if (path.startsWith('/api/')) return send(404, mime['.json'], '{}');
     try {
+      const { page, route } = resolveSharePage(path);
+      if (page) {
+        const source = staticPages.has(route)
+          ? (route === '/' ? index : resolve(root, '.' + route, 'index.html'))
+          : clientShell;
+        return send(200, mime['.html'], renderShareHtml(await readFile(source, 'utf8'), path));
+      }
+      // Angular's output files are internal implementation details, not extra canonical pages.
+      if (path === '/index.csr.html') return send(404, 'text/plain', 'Not found');
+      if (path.endsWith('/index.html') && staticPages.has(path.slice(0, -11))) {
+        res.setHeader('Location', path.slice(0, -11) + requestUrl.search);
+        return send(308, 'text/plain', 'Moved to canonical page');
+      }
       const assetPath = legacyBrandIcons.has(path) ? brandPath + path : path;
-      let file = resolve(root, '.' + decodeURIComponent(assetPath));
+      const file = resolve(root, '.' + decodeURIComponent(assetPath));
       if (file !== root && !file.startsWith(root + sep)) return send(404, 'text/plain', 'Not found');
       if (!(await stat(file).catch(() => null))?.isFile()) {
         if (extname(file) || path.startsWith('/assets/') || path.startsWith('/fonts/')) return send(404, 'text/plain', 'Not found');
-        file = index;
+        return send(404, mime['.html'], renderShareHtml(await readFile(clientShell, 'utf8'), path));
       }
-      if (file === index) {
-        const html = await readFile(index, 'utf8');
-        return send(resolveSharePage(path).page ? 200 : 404, mime['.html'], renderShareHtml(html, path));
-      }
+      // Do not leak build-generated HTML through encoded path variants.
+      if (generatedHtml.has(file)) return send(404, 'text/plain', 'Not found');
       return send(200, mime[extname(file)] ?? 'application/octet-stream', await readFile(file));
     } catch { return send(404, 'text/plain', 'Not found'); }
   });
