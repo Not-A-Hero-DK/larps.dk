@@ -3,7 +3,7 @@ import { readFile, stat } from 'node:fs/promises';
 import { resolve, extname, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createVenueLoader } from './venues.mjs';
-import { renderShareHtml, resolveSharePage } from './share.mjs';
+import { renderShareHtml, resolveSharePage, renderSitemap, renderRobots } from './share.mjs';
 
 const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.geojson': 'application/geo+json; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.ico': 'image/x-icon', '.woff2': 'font/woff2' };
 
@@ -26,6 +26,8 @@ export function createAppServer({
     if (!['GET', 'HEAD'].includes(req.method)) return send(405, 'text/plain', 'Method not allowed');
     const requestUrl = new URL(req.url, 'http://localhost');
     const path = requestUrl.pathname;
+    if (path === '/sitemap.xml') return send(200, 'application/xml; charset=utf-8', renderSitemap());
+    if (path === '/robots.txt') return send(200, 'text/plain; charset=utf-8', renderRobots());
     if (['/current-projects', '/previous-projects'].includes(path.replace(/\/+$/, ''))) {
       res.setHeader('Location', '/projects' + requestUrl.search);
       return send(308, 'text/plain', 'Moved to /projects');

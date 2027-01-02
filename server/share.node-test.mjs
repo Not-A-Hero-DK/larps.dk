@@ -110,6 +110,26 @@ test('unknown pages are 404 and noindex; static assets and venue API keep their 
   assert.equal((await get('/contact', { method: 'POST' })).status, 405);
 });
 
+test('sitemap lists only canonical pages and robots advertises it', async () => {
+  const sitemap = await get('/sitemap.xml', { headers: { Host: 'untrusted.invalid' } });
+  assert.equal(sitemap.status, 200);
+  assert.match(sitemap.headers.get('content-type'), /^application\/xml/);
+  const xml = await sitemap.text();
+  assert.match(xml, /<urlset xmlns="http:\/\/www.sitemaps.org\/schemas\/sitemap\/0.9">/);
+  const urls = Array.from(xml.matchAll(/<loc>(.*?)<\/loc>/g), match => match[1]);
+  assert.deepEqual(urls.sort(), Object.keys(pages).map(route => 'https://larps.dk' + route).sort());
+  assert.doesNotMatch(xml, /lastmod/);
+  const robots = await get('/robots.txt');
+  assert.equal(robots.status, 200);
+  assert.match(robots.headers.get('content-type'), /^text\/plain/);
+  assert.equal(await robots.text(), 'Sitemap: https://larps.dk/sitemap.xml\n');
+  for (const path of ['/sitemap.xml', '/robots.txt']) {
+    const head = await get(path, { method: 'HEAD' });
+    assert.equal(head.status, 200);
+    assert.equal(await head.text(), '');
+  }
+});
+
 test('the approved brand icons are available to browser tabs and home-screen bookmarks', async () => {
   const page = await get('/');
   const html = await page.text();
